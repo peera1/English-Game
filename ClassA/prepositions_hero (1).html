@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#75c8f5">
+<title>Prepositions Hero – גיבורי המיקום: On, Under, In, Near</title>
+<style>
+:root{--ink:#243052;--muted:#66708e;--blue:#4778f5;--purple:#8c62e8;--pink:#ff83ac;--yellow:#ffd86f;--green:#32b982;--paper:#fff;--shadow:0 18px 55px #3e4d8c26}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100vh}
+body{padding:18px;display:grid;place-items:center;background:radial-gradient(circle at 12% 18%,#fff5b9 0 7%,transparent 7.3%),radial-gradient(circle at 91% 79%,#d7f8e9 0 9%,transparent 9.3%),linear-gradient(135deg,#9de6fc,#c4aaf8 65%,#f7b5cf);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit}
+.app{width:min(100%,940px);margin:auto;position:relative;z-index:1}
+.card{background:#ffffffef;border:3px solid #fff;border-radius:32px;padding:clamp(20px,4.5vw,42px);box-shadow:var(--shadow);text-align:center}
+.hide{display:none!important}
+.hero-banner{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:114px;filter:drop-shadow(0 10px 16px rgba(45,62,140,.24));animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}
+.hero-svg{width:110px;height:110px;flex:0 0 auto;display:block}
+.hero-svg.picker{width:84px;height:84px}
+.hero-svg.sm{width:36px;height:36px}
+.hero-svg.xs{width:24px;height:24px}
+.title{font-size:clamp(34px,7.5vw,58px);line-height:1.05;margin:10px 0 6px;color:#435dd2;letter-spacing:-1px}
+.subtitle-badge{display:inline-block;background:linear-gradient(135deg,#eef3ff,#f5ecff);border:2px solid #d5e0ff;color:#3c4fb8;font-weight:900;font-size:clamp(16px,3.2vw,21px);padding:6px 16px;border-radius:999px;margin-bottom:6px;direction:ltr}
+.intro{font-size:clamp(18px,3.5vw,22px);line-height:1.55;margin:10px auto 16px;max-width:670px}
+.howto{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;background:#fff7d6;border-radius:18px;padding:10px 18px;margin:6px 0 18px;font-weight:800;font-size:17px}
+.howto span{font-size:22px}
+
+.hero-picker{margin:12px auto 22px;max-width:820px;background:linear-gradient(145deg,#f6f8ff,#eef2ff);border:2px solid #dfe6ff;border-radius:26px;padding:18px}
+.hero-picker-label{font-size:19px;font-weight:900;color:#394bb5;margin:0 0 14px}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;max-height:390px;overflow-y:auto;padding:6px}
+.hero-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 10px 12px;border-radius:22px;border:3px solid #e2e7ff;background:linear-gradient(180deg,#ffffff,#f7f9ff);cursor:pointer;transition:.18s transform,.18s border-color,.18s box-shadow,.18s background;min-height:152px}
+.hero-option:hover{transform:translateY(-4px) scale(1.02);border-color:#9fb2ff;box-shadow:0 10px 20px rgba(71,120,245,.15)}
+.hero-option.selected{border-color:#4778f5;background:linear-gradient(155deg,#eef4ff,#f9f0ff);box-shadow:0 7px 0 #b8c8ff,0 12px 24px rgba(71,120,245,.2)}
+.hero-option.selected::after{content:'✓';position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;background:#4778f5;color:#fff;font-size:14px;font-weight:900;display:grid;place-items:center;box-shadow:0 3px 6px rgba(71,120,245,.35)}
+.hero-name{font-size:16px;font-weight:900;color:#243570;line-height:1.2}
+.hero-role{font-size:12px;font-weight:700;color:var(--muted)}
+
+.btn{border:0;border-radius:20px;padding:15px 30px;background:linear-gradient(135deg,#ff9b67,#ff6f9d);color:#fff;font-weight:800;font-size:clamp(19px,3.8vw,24px);box-shadow:0 7px 0 #d95d82,0 12px 22px #bd5c8950;cursor:pointer;transition:.15s transform,.15s box-shadow}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 #d95d82}
+.btn.secondary{background:linear-gradient(135deg,#70b7fa,#7d86ee);box-shadow:0 7px 0 #5964c0}
+.btn.secondary:active{box-shadow:0 2px 0 #5964c0}
+button:focus-visible{outline:4px solid #ffc94d;outline-offset:3px}
+
+.top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;font-size:18px;font-weight:800}
+.track{height:18px;border-radius:99px;background:#edf0ff;overflow:hidden}
+.bar{height:100%;width:10%;background:linear-gradient(90deg,#70d5a7,#7bd7e8,#8f86ec);border-radius:99px;transition:.35s width}
+.icon-btn{border:0;background:#eef2ff;color:#5664bd;border-radius:14px;min-width:48px;height:48px;font-size:24px;cursor:pointer;transition:.15s transform,.15s background}
+.icon-btn:hover{background:#dfe7ff;transform:scale(1.05)}
+
+.hud-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#ffffffeb;border:2px solid #fff;border-radius:22px;padding:10px 16px;margin:10px 0;box-shadow:0 8px 24px #3e4d8c14}
+.hud-group{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hud-pill{display:inline-flex;align-items:center;gap:6px;background:#f2f5ff;border:1px solid #dfe5ff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:800;color:#2c3b73}
+.hud-pill.xp{background:#fff8dc;border-color:#ffe38a;color:#7a5400}
+.hud-pill.streak{background:#fff0f4;border-color:#ffc7d8;color:#a82752}
+.hud-pill.streak.hot{background:linear-gradient(135deg,#ffe3ec,#fff1cc);border-color:#ff89a9;color:#9e1f49;animation:pulse-badge 1.2s ease-in-out infinite}
+@keyframes pulse-badge{50%{transform:scale(1.04)}}
+.hud-pill.rank{background:#eefcf5;border-color:#b7ebd2;color:#156e4b}
+
+.quest-trail{background:#ffffffeb;border:2px solid #fff;border-radius:24px;padding:12px 16px;margin-bottom:14px;box-shadow:0 8px 24px #3e4d8c14}
+.quest-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:#4152a8;margin-bottom:10px}
+.quest-road{position:relative;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:6px 4px;direction:ltr}
+.quest-line{position:absolute;left:14px;right:14px;top:50%;height:6px;transform:translateY(-50%);background:#e6eaff;border-radius:99px;z-index:0}
+.quest-line-fill{height:100%;width:0;background:linear-gradient(90deg,#4778f5,#32b982,#ffb347);border-radius:99px;transition:.35s width}
+.quest-step{position:relative;z-index:1;width:18px;height:18px;border-radius:50%;background:#e9edff;border:2px solid #c8d1f7;display:grid;place-items:center;font-size:10px;transition:.25s transform,.25s background,.25s border-color}
+.quest-step.done{background:#46c78c;border-color:#269d67;color:#fff}
+.quest-step.current{width:46px;height:46px;background:#fff;border:3px solid #4778f5;box-shadow:0 4px 14px #4778f555;transform:translateY(-2px)}
+.quest-step.goal{width:38px;height:38px;font-size:20px;background:#fff7d6;border:3px solid #f2b729}
+.quest-step.goal.reached{background:#ffe680;box-shadow:0 0 16px #ffd23099;transform:scale(1.08)}
+.earned-mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mini-badge{font-size:12px;font-weight:800;background:#f4f6ff;border:1px solid #dbe2ff;color:#3d4fa8;border-radius:999px;padding:3px 10px}
+.mini-badge.locked{opacity:.48;background:#f7f8fb;border-style:dashed;color:#7b849e}
+
+.game-card{padding:clamp(18px,3.5vw,32px)}
+.round-label{display:inline-block;background:#ecedff;color:#5761bc;border-radius:99px;padding:6px 16px;font-weight:800;font-size:15px;margin-bottom:10px}
+
+.scene-stage{display:grid;grid-template-columns:minmax(220px,290px) 1fr;align-items:center;gap:18px;background:linear-gradient(160deg,#f7faff,#eef4ff);border:2px solid #dfe7ff;border-radius:26px;padding:16px;margin:4px auto 18px;text-align:right}
+.scene-illustration{width:100%;aspect-ratio:4/3;background:#fff;border:2px solid #e1e8ff;border-radius:20px;box-shadow:0 8px 20px #3e4d8c12;overflow:hidden;display:grid;place-items:center}
+.scene-illustration svg{width:100%;height:100%;display:block}
+.scene-prompt{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:4px 6px}
+.hebrew-question{font-size:clamp(20px,3.6vw,26px);font-weight:900;color:#283978;margin:0}
+.english-question{font-size:clamp(17px,3vw,21px);font-weight:700;color:#5a678c;margin:0;direction:ltr;text-align:left}
+.sentence-box{background:#fff;border:2px dashed #b9c8ff;border-radius:18px;padding:12px 16px;direction:ltr;text-align:left;font-size:clamp(21px,3.8vw,28px);font-weight:900;color:#23326b;line-height:1.35;box-shadow:0 4px 12px #3e4d8c0d}
+.blank-slot{display:inline-block;min-width:88px;text-align:center;padding:1px 12px;margin:0 4px;border-radius:12px;background:#fff3c4;border:2px solid #ffcb47;color:#9b6300;transition:.25s all}
+.blank-slot.filled{background:#dcfce7;border-color:#32b982;color:#146c43}
+.prompt-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.speak-chip{border:2px solid #d5e0ff;background:#ffffff;color:#394bb5;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s transform,.15s background}
+.speak-chip:hover{background:#eef3ff;transform:translateY(-1px)}
+.scene-tip{font-size:14px;font-weight:700;color:var(--muted);margin:0}
+
+.choices-preps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.choice-prep{position:relative;min-height:126px;border:3px solid #e5e9ff;border-radius:22px;background:linear-gradient(160deg,#ffffff,#f1f5ff);box-shadow:0 6px 0 #dbe2f8;cursor:pointer;transition:.16s transform,.16s border-color,.16s background;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px 10px;gap:4px}
+.choice-prep:hover:not(:disabled){transform:translateY(-4px);border-color:#9fb2ff}
+.prep-audio-btn{position:absolute;top:7px;left:7px;width:30px;height:30px;border-radius:50%;border:1px solid #d5e0ff;background:#eef3ff;color:#3c4fb8;font-size:14px;display:grid;place-items:center;cursor:pointer;transition:.15s transform,.15s background}
+.prep-audio-btn:hover{background:#dbe6ff;transform:scale(1.1)}
+.prep-cue{width:42px;height:32px;display:block}
+.prep-en{font-size:clamp(22px,3.8vw,28px);font-weight:900;color:#283978;direction:ltr;line-height:1.1}
+.prep-he{font-size:clamp(15px,2.8vw,18px);font-weight:800;color:#5c688c}
+.choice-prep.correct{background:linear-gradient(145deg,#dcfff1,#effff7);border-color:#37bd86;box-shadow:0 6px 0 #9edbc3}
+.choice-prep.wrong{background:linear-gradient(145deg,#fff0f2,#ffe5e9);border-color:#ef7182;box-shadow:0 6px 0 #dfabb4}
+.choice-prep:disabled{cursor:default}
+.choice-prep.correct,.choice-prep.wrong{transform:scale(.98)}
+
+.message{min-height:34px;margin:14px 0 0;font-size:clamp(18px,3.6vw,23px);font-weight:900}
+.message.good{color:#1d9b69}
+.message.bad{color:#cf4c67}
+.message.neutral{color:var(--muted)}
+.xp-gain{display:inline-block;margin-top:6px;background:#fff4c2;color:#7b5200;border:1px solid #ffd866;border-radius:999px;padding:4px 12px;font-size:15px;font-weight:900}
+
+.success-screen{position:relative;isolation:isolate}
+.success-card{background:linear-gradient(145deg,#fffef7,#f2fff8);border:4px solid #fff;border-radius:32px;padding:clamp(24px,5vw,44px);box-shadow:0 18px 55px #3e4d8c26;text-align:center}
+.success-scene-wrap{width:min(240px,68vw);aspect-ratio:4/3;margin:0 auto 10px;border-radius:22px;border:3px solid #cdeed9;background:#fff;overflow:hidden;box-shadow:0 10px 24px #32b98226}
+.success-scene-wrap svg{width:100%;height:100%;display:block}
+.success-hero-cheers{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#fff6d6,#eef3ff);border:2px solid #ffe082;color:#3849a8;font-weight:900;font-size:clamp(16px,3.2vw,20px);padding:6px 16px;border-radius:999px;margin:4px 0 6px}
+.success-title{font-size:clamp(32px,6.8vw,48px);line-height:1.12;margin:6px 0 8px;color:#279e6b}
+.success-english{font-size:clamp(22px,4.5vw,32px);font-weight:900;color:#354bb8;margin:0;direction:ltr}
+.success-english .hl-prep{display:inline-block;background:#dcfce7;border:2px solid #32b982;color:#146c43;padding:0 10px;border-radius:12px}
+.success-hebrew{font-size:clamp(18px,3.6vw,24px);color:var(--muted);margin:8px 0 14px}
+.success-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px}
+.success-tag{background:#eef3ff;border:1px solid #d5e0ff;color:#3548a3;font-weight:800;font-size:15px;padding:6px 14px;border-radius:999px}
+#confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.piece{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--drift),90vh) rotate(720deg)}}
+
+.end-card{width:min(100%,1050px);max-height:calc(100vh - 36px);overflow-y:auto}
+.end-card .hero-banner{animation:none}
+.summary-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.stat{min-width:0;background:linear-gradient(145deg,#fff,#eef2ff);border:1px solid #e4e7ff;border-radius:18px;padding:14px}
+.stat strong{display:block;font-size:30px;color:#5561bf}
+.stat span{font-size:15px;color:var(--muted)}
+.badges-panel{background:linear-gradient(145deg,#fffdf4,#f5f7ff);border:2px solid #e4e9ff;border-radius:22px;padding:16px;margin:18px 0;text-align:right}
+.badges-title{margin:0 0 12px;font-size:20px;color:#3e51b5;text-align:center}
+.badges-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mastery-panel{background:linear-gradient(145deg,#f4f8ff,#f3fff9);border:2px solid #dce6ff;border-radius:22px;padding:18px;margin:18px 0;text-align:right}
+.mastery-title{margin:0 0 6px;font-size:21px;color:#3347ad;text-align:center}
+.mastery-subtitle{margin:0 0 14px;font-size:15px;color:var(--muted);text-align:center;font-weight:700}
+.mastery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mastery-card{background:#fff;border:2px solid #e2e8ff;border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:0 4px 12px #3e4d8c0a}
+.mastery-card.star{border-color:#46c78c;background:linear-gradient(180deg,#ffffff,#effff7)}
+.mastery-card.practice{border-color:#ffd166;background:linear-gradient(180deg,#ffffff,#fffbeb)}
+.mastery-head{display:flex;align-items:center;justify-content:center;gap:8px}
+.mastery-en{font-size:20px;font-weight:900;color:#273875;direction:ltr}
+.mastery-he{font-size:14px;font-weight:800;color:var(--muted)}
+.mastery-bar{width:100%;height:10px;background:#edf1ff;border-radius:999px;overflow:hidden;margin:2px 0}
+.mastery-fill{height:100%;background:linear-gradient(90deg,#4778f5,#32b982);border-radius:999px}
+.mastery-card.practice .mastery-fill{background:linear-gradient(90deg,#ffb703,#fb8500)}
+.mastery-stat{font-size:13px;font-weight:900;color:#38499e}
+.mastery-note{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:#eef3ff;color:#394bb5}
+.mastery-card.star .mastery-note{background:#dcfce7;color:#157347}
+.mastery-card.practice .mastery-note{background:#fff3c4;color:#8a5600}
+.report-coach-box{margin-top:14px;background:#ffffff;border:2px dashed #b9c8ff;border-radius:16px;padding:12px 16px;font-size:16px;font-weight:800;color:#2c3d7a;text-align:center}
+.badge-card{background:#fff;border:2px solid #e6ebff;border-radius:16px;padding:12px 10px;text-align:center}
+.badge-card.unlocked{border-color:#53c48e;background:linear-gradient(160deg,#ffffff,#effff7)}
+.badge-card.locked{opacity:.55;border-style:dashed}
+.badge-icon{font-size:28px;line-height:1.1}
+.badge-name{font-size:15px;font-weight:900;color:#273773;margin-top:6px}
+.badge-desc{font-size:12px;color:var(--muted);margin-top:3px}
+.results-heading{margin:26px 0 12px;color:#435dd2;font-size:clamp(24px,5vw,34px)}
+.results-intro{margin:0 auto 16px;color:var(--muted);font-size:17px}
+.table-wrap{overflow-x:auto;border-radius:18px;border:1px solid #e4e7ff;background:#fff;text-align:right;-webkit-overflow-scrolling:touch}
+.results-table{width:100%;border-collapse:collapse;min-width:640px}
+.results-table th,.results-table td{padding:12px 14px;border-bottom:1px solid #edf0fa}
+.results-table th{background:#eef1ff;color:#4f5bad;font-size:16px;position:sticky;top:0}
+.results-table tbody tr:last-child td{border-bottom:0}
+.results-table tbody tr:nth-child(even){background:#fafbff}
+.word-cell{font-weight:900;color:#354b9d;direction:ltr;text-align:left}
+.prep-pill-cell{display:inline-block;background:#eef3ff;border:1px solid #d2deff;color:#2f459c;font-weight:900;padding:3px 10px;border-radius:999px;direction:ltr}
+.meaning-cell{font-weight:800}
+.result-status{font-weight:800;white-space:nowrap}
+.result-status.perfect{color:#16875f}
+.result-status.retry{color:#b16b17}
+.result-status.missed{color:#bd4d65}
+.listen-word{border:0;border-radius:12px;background:#eaf0ff;color:#4f5bad;min-width:42px;min-height:40px;font-size:21px;cursor:pointer}
+.listen-word:hover{background:#dce5ff}
+.end-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+
+#fireworks{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none}
+.firework{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:transparent;animation:firework-burst 1.25s ease-out forwards;box-shadow:0 0 8px currentColor}
+@keyframes firework-burst{0%{box-shadow:0 0 0 0 currentColor;opacity:1}100%{box-shadow:var(--sparks);opacity:0}}
+
+@media(max-width:740px){
+  .scene-stage{grid-template-columns:1fr;text-align:center}
+  .scene-illustration{max-width:300px;margin:0 auto}
+  .english-question,.sentence-box{text-align:center}
+  .prompt-actions{justify-content:center}
+  .badges-grid,.mastery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  body{padding:12px}
+  .card,.success-card{border-radius:25px;padding:18px 14px}
+  .hero-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:260px}
+  .top{gap:7px;font-size:15px}
+  .track{height:14px}
+  .choices-preps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .choice-prep{min-height:104px;border-radius:18px}
+  .btn{width:100%;padding:15px 18px}
+  .end-card{max-height:calc(100vh - 24px)}
+  .summary-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat{padding:10px 6px}
+  .stat strong{font-size:26px}
+  .results-table th,.results-table td{padding:10px}
+  .quest-step{width:13px;height:13px;font-size:8px}
+  .quest-step.current,.quest-step.goal{width:34px;height:34px;font-size:16px}
+  .hero-svg{width:88px;height:88px}
+  .hero-svg.picker{width:70px;height:70px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <!-- Start Screen -->
+  <section id="start" class="card" aria-labelledby="startTitle">
+    <div class="hero-banner" id="startHeroPreview" aria-hidden="true"></div>
+    <h1 class="title" id="startTitle">Prepositions Hero</h1>
+    <div class="subtitle-badge">On • Under • In • Near</div>
+    <p class="intro">ברוכים הבאים למסע מילות היחס באנגלית!<br>בחרו את גיבור העל שלכם, התבוננו בתמונה, והשלימו 15 שלבים בדרך אל <strong>היעד הגדול 🏆</strong>!</p>
+    <div class="hero-picker" role="group" aria-label="בחירת גיבור על">
+      <p class="hero-picker-label">⚡ בחרו את גיבור או גיבורת העל שלכם למסע:</p>
+      <div class="hero-grid" id="heroGrid"></div>
+    </div>
+    <div class="howto">
+      <span>⬆️ <b>On</b> (על)</span>
+      <span>⬇️ <b>Under</b> (מתחת ל-)</span>
+      <span>📦 <b>In</b> (בתוך)</span>
+      <span>➡️ <b>Near</b> (ליד)</span>
+    </div><br>
+    <button class="btn" id="startBtn" type="button">צאו למסע מילות היחס!</button>
+  </section>
+
+  <!-- Active Gameplay Screen -->
+  <section id="game" class="hide" aria-label="משחק מילים">
+    <div class="top">
+      <span id="count">שאלה 1 מתוך 15</span>
+      <div class="track" role="progressbar" aria-label="התקדמות המשחק" aria-valuemin="0" aria-valuemax="15" aria-valuenow="1"><div class="bar" id="bar"></div></div>
+      <button class="icon-btn" id="listen" type="button" aria-label="האזינו לשאלה">🔊</button>
+    </div>
+
+    <div class="hud-strip" aria-label="מצב הגיבור ונקודות">
+      <div class="hud-group">
+        <span class="hud-pill rank" id="rankPill">🌱 מגייס מתחיל</span>
+        <span class="hud-pill xp" id="xpPill">⭐ 0 XP</span>
+        <span class="hud-pill streak" id="streakPill">🔥 רצף: 0</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-pill" id="heroHudPill">גיבור המילים</span>
+      </div>
+    </div>
+
+    <div class="quest-trail" aria-label="מסלול ההתקדמות אל היעד">
+      <div class="quest-header">
+        <span id="questStatusText">התקדמות למטרה: שלב 0 מתוך 15</span>
+        <span id="goalTargetLabel">🎯 היעד הגדול: אלופי המיקום</span>
+      </div>
+      <div class="quest-road" id="questRoad" aria-hidden="true">
+        <div class="quest-line"><div class="quest-line-fill" id="questLineFill"></div></div>
+      </div>
+      <div class="earned-mini" id="miniBadges" aria-label="תגים שהושגו"></div>
+    </div>
+
+    <div class="card game-card">
+      <span class="round-label">התבוננו בתמונה ובחרו את מילת היחס המתאימה</span>
+
+      <div class="scene-stage">
+        <div class="scene-illustration" id="sceneIllustration" aria-label="איור להמחשת מילת היחס"></div>
+        <div class="scene-prompt">
+          <p class="hebrew-question" id="hebrewQuestion">איפה נמצא החתול?</p>
+          <p class="english-question" id="englishQuestion">Where is the cat?</p>
+          <div class="sentence-box" id="sentenceBox" aria-live="polite">
+            <span id="sentenceBefore">The cat is</span>
+            <span class="blank-slot" id="blankSlot">___</span>
+            <span id="sentenceAfter">the box.</span>
+          </div>
+          <div class="prompt-actions">
+            <button class="speak-chip" id="replayPromptBtn" type="button">🔊 הקראת השאלה והמשפט</button>
+            <p class="scene-tip">אפשר ללחוץ גם על 🔊 שבכל כפתור תשובה</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="choices-preps" id="choices"></div>
+      <div class="message neutral" id="msg" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Round Success Screen -->
+  <section id="success" class="success-screen hide" aria-live="polite">
+    <div id="confetti" aria-hidden="true"></div>
+    <div class="success-card">
+      <div class="success-scene-wrap" id="successSceneWrap" aria-hidden="true"></div>
+      <div class="success-hero-cheers" id="successHeroCheers">⚡ כל הכבוד, גיבור על!</div>
+      <h2 class="success-title" id="successTitle">נכון מאוד!</h2>
+      <p class="success-english" id="successEnglish"></p>
+      <p class="success-hebrew" id="successHebrew"></p>
+      <div class="success-meta" id="successMeta"></div>
+      <button class="btn" id="nextBtn" type="button">התקדמו לשלב הבא</button>
+    </div>
+  </section>
+
+  <!-- Final Summary Screen -->
+  <section id="end" class="card end-card hide" aria-labelledby="endTitle">
+    <div class="hero-banner" id="endHeroBanner" aria-hidden="true"></div>
+    <h1 class="title" id="endTitle">הגעתם ליעד!</h1>
+    <p class="intro" id="endText">סיימתם את המסע!</p>
+    <div class="summary-stats">
+      <div class="stat"><strong id="finalScore">0</strong><span>תשובות נכונות</span></div>
+      <div class="stat"><strong id="finalXp">0</strong><span>נקודות XP</span></div>
+      <div class="stat"><strong id="bestStreakStat">0</strong><span>שיא רצף הצלחות</span></div>
+      <div class="stat"><strong id="firstTryCount">0</strong><span>דיוק בניסיון ראשון</span></div>
+    </div>
+
+    <div class="mastery-panel">
+      <h3 class="mastery-title">📊 דוח שליטה במילות היחס</h3>
+      <p class="mastery-subtitle">הנה הפירוט המלא של ההצלחה שלכם בכל אחת ממילות היחס:</p>
+      <div class="mastery-grid" id="masteryGrid"></div>
+      <div class="report-coach-box" id="reportCoachBox"></div>
+    </div>
+
+    <div class="badges-panel">
+      <h3 class="badges-title">🏅 התגים שלכם במסע</h3>
+      <div class="badges-grid" id="endBadgesGrid"></div>
+    </div>
+
+    <h2 class="results-heading">📚 המשפטים שתרגלנו</h2>
+    <p class="results-intro">לחצו על הרמקול כדי לשמוע שוב כל משפט מלא באנגלית.</p>
+    <div class="table-wrap">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">משפט באנגלית</th>
+            <th scope="col">מילת יחס</th>
+            <th scope="col">פירוש</th>
+            <th scope="col">תוצאה</th>
+            <th scope="col">ניסיונות</th>
+            <th scope="col">האזנה</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </div>
+    <div class="end-actions">
+      <button class="btn" id="again" type="button">🔄 מסע חדש</button>
+      <button class="btn secondary" id="changeHeroBtn" type="button">🦸 החלפת גיבור/ה</button>
+    </div>
+  </section>
+</main>
+<div id="fireworks" aria-hidden="true"></div>
+
+<script>
+'use strict';
+
+// The 4 core prepositions of place
+const PREPOSITIONS = [
+  { key: 'On', hebrew: 'על', cue: 'on' },
+  { key: 'Under', hebrew: 'מתחת ל-', cue: 'under' },
+  { key: 'In', hebrew: 'בתוך', cue: 'in' },
+  { key: 'Near', hebrew: 'ליד', cue: 'near' }
+];
+
+// 23 rich visual scenarios across On, Under, In, and Near (15 sampled each game)
+const SCENES = [
+  // IN (בתוך)
+  { id: 'cat_in_box', prep: 'In', subject: 'cat', container: 'box', qEn: 'Where is the cat?', qHe: 'איפה נמצא החתול?', before: 'The cat is', after: 'the box.', fullEn: 'The cat is in the box.', fullHe: 'החתול נמצא בתוך הקופסה.' },
+  { id: 'apple_in_cup', prep: 'In', subject: 'apple', container: 'cup', qEn: 'Where is the apple?', qHe: 'איפה נמצא התפוח?', before: 'The apple is', after: 'the cup.', fullEn: 'The apple is in the cup.', fullHe: 'התפוח נמצא בתוך הכוס.' },
+  { id: 'frog_in_hat', prep: 'In', subject: 'frog', container: 'hat', qEn: 'Where is the frog?', qHe: 'איפה נמצאת הצפרדע?', before: 'The frog is', after: 'the hat.', fullEn: 'The frog is in the hat.', fullHe: 'הצפרדע נמצאת בתוך הכובע.' },
+  { id: 'dog_in_house', prep: 'In', subject: 'dog', container: 'doghouse', qEn: 'Where is the dog?', qHe: 'איפה נמצא הכלב?', before: 'The dog is', after: 'the doghouse.', fullEn: 'The dog is in the doghouse.', fullHe: 'הכלב נמצא בתוך המלונה.' },
+  { id: 'ball_in_box', prep: 'In', subject: 'ball', container: 'box', qEn: 'Where is the ball?', qHe: 'איפה נמצא הכדור?', before: 'The ball is', after: 'the box.', fullEn: 'The ball is in the box.', fullHe: 'הכדור נמצא בתוך הקופסה.' },
+  { id: 'fish_in_bowl', prep: 'In', subject: 'fish', container: 'bowl', qEn: 'Where is the fish?', qHe: 'איפה נמצא הדג?', before: 'The fish is', after: 'the bowl.', fullEn: 'The fish is in the bowl.', fullHe: 'הדג נמצא בתוך האקווריום.' },
+
+  // ON (על)
+  { id: 'ball_on_table', prep: 'On', subject: 'ball', container: 'table', qEn: 'Where is the ball?', qHe: 'איפה נמצא הכדור?', before: 'The ball is', after: 'the table.', fullEn: 'The ball is on the table.', fullHe: 'הכדור נמצא על השולחן.' },
+  { id: 'book_on_chair', prep: 'On', subject: 'book', container: 'chair', qEn: 'Where is the book?', qHe: 'איפה נמצא הספר?', before: 'The book is', after: 'the chair.', fullEn: 'The book is on the chair.', fullHe: 'הספר נמצא על הכיסא.' },
+  { id: 'bird_on_tree', prep: 'On', subject: 'bird', container: 'tree', qEn: 'Where is the bird?', qHe: 'איפה נמצאת הציפור?', before: 'The bird is', after: 'the tree.', fullEn: 'The bird is on the tree.', fullHe: 'הציפור נמצאת על העץ.' },
+  { id: 'cat_on_bed', prep: 'On', subject: 'cat', container: 'bed', qEn: 'Where is the cat?', qHe: 'איפה נמצא החתול?', before: 'The cat is', after: 'the bed.', fullEn: 'The cat is on the bed.', fullHe: 'החתול נמצא על המיטה.' },
+  { id: 'apple_on_table', prep: 'On', subject: 'apple', container: 'table', qEn: 'Where is the apple?', qHe: 'איפה נמצא התפוח?', before: 'The apple is', after: 'the table.', fullEn: 'The apple is on the table.', fullHe: 'התפוח נמצא על השולחן.' },
+  { id: 'cup_on_table', prep: 'On', subject: 'cup', container: 'table', qEn: 'Where is the cup?', qHe: 'איפה נמצאת הכוס?', before: 'The cup is', after: 'the table.', fullEn: 'The cup is on the table.', fullHe: 'הכוס נמצאת על השולחן.' },
+  { id: 'star_on_tree', prep: 'On', subject: 'star', container: 'tree', qEn: 'Where is the star?', qHe: 'איפה נמצא הכוכב?', before: 'The star is', after: 'the tree.', fullEn: 'The star is on the tree.', fullHe: 'הכוכב נמצא על העץ.' },
+
+  // UNDER (מתחת ל-)
+  { id: 'dog_under_table', prep: 'Under', subject: 'dog', container: 'table', qEn: 'Where is the dog?', qHe: 'איפה נמצא הכלב?', before: 'The dog is', after: 'the table.', fullEn: 'The dog is under the table.', fullHe: 'הכלב נמצא מתחת לשולחן.' },
+  { id: 'ball_under_chair', prep: 'Under', subject: 'ball', container: 'chair', qEn: 'Where is the ball?', qHe: 'איפה נמצא הכדור?', before: 'The ball is', after: 'the chair.', fullEn: 'The ball is under the chair.', fullHe: 'הכדור נמצא מתחת לכיסא.' },
+  { id: 'cat_under_bed', prep: 'Under', subject: 'cat', container: 'bed', qEn: 'Where is the cat?', qHe: 'איפה נמצא החתול?', before: 'The cat is', after: 'the bed.', fullEn: 'The cat is under the bed.', fullHe: 'החתול נמצא מתחת למיטה.' },
+  { id: 'frog_under_tree', prep: 'Under', subject: 'frog', container: 'tree', qEn: 'Where is the frog?', qHe: 'איפה נמצאת הצפרדע?', before: 'The frog is', after: 'the tree.', fullEn: 'The frog is under the tree.', fullHe: 'הצפרדע נמצאת מתחת לעץ.' },
+  { id: 'bear_under_table', prep: 'Under', subject: 'bear', container: 'table', qEn: 'Where is the bear?', qHe: 'איפה נמצא הדוב?', before: 'The bear is', after: 'the table.', fullEn: 'The bear is under the table.', fullHe: 'הדוב נמצא מתחת לשולחן.' },
+
+  // NEAR (ליד)
+  { id: 'dog_near_house', prep: 'Near', subject: 'dog', container: 'house', qEn: 'Where is the dog?', qHe: 'איפה נמצא הכלב?', before: 'The dog is', after: 'the house.', fullEn: 'The dog is near the house.', fullHe: 'הכלב נמצא ליד הבית.' },
+  { id: 'ball_near_box', prep: 'Near', subject: 'ball', container: 'box', qEn: 'Where is the ball?', qHe: 'איפה נמצא הכדור?', before: 'The ball is', after: 'the box.', fullEn: 'The ball is near the box.', fullHe: 'הכדור נמצא ליד הקופסה.' },
+  { id: 'cat_near_tree', prep: 'Near', subject: 'cat', container: 'tree', qEn: 'Where is the cat?', qHe: 'איפה נמצא החתול?', before: 'The cat is', after: 'the tree.', fullEn: 'The cat is near the tree.', fullHe: 'החתול נמצא ליד העץ.' },
+  { id: 'car_near_house', prep: 'Near', subject: 'car', container: 'house', qEn: 'Where is the car?', qHe: 'איפה נמצאת המכונית?', before: 'The car is', after: 'the house.', fullEn: 'The car is near the house.', fullHe: 'המכונית נמצאת ליד הבית.' },
+  { id: 'bear_near_chair', prep: 'Near', subject: 'bear', container: 'chair', qEn: 'Where is the bear?', qHe: 'איפה נמצא הדוב?', before: 'The bear is', after: 'the chair.', fullEn: 'The bear is near the chair.', fullHe: 'הדוב נמצא ליד הכיסא.' }
+];
+
+// Clean SVG element factory
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    el.setAttribute(k, String(v));
+  }
+  return el;
+}
+
+// Small spatial cue icon for each preposition button
+function createPrepCueSvg(type) {
+  const svg = svgEl('svg', { viewBox: '0 0 60 44', class: 'prep-cue', 'aria-hidden': 'true' });
+  const boxAttrs = { x: 18, y: 18, width: 24, height: 18, rx: 4, fill: '#d6a168', stroke: '#8c5828', 'stroke-width': 2 };
+
+  if (type === 'on') {
+    svg.append(
+      svgEl('rect', boxAttrs),
+      svgEl('circle', { cx: 30, cy: 11, r: 6.5, fill: '#ff5c7c', stroke: '#b82545', 'stroke-width': 2 })
+    );
+  } else if (type === 'under') {
+    svg.append(
+      svgEl('rect', { x: 14, y: 8, width: 32, height: 6, rx: 3, fill: '#8c5828' }),
+      svgEl('rect', { x: 17, y: 14, width: 4, height: 22, rx: 2, fill: '#8c5828' }),
+      svgEl('rect', { x: 39, y: 14, width: 4, height: 22, rx: 2, fill: '#8c5828' }),
+      svgEl('circle', { cx: 30, cy: 29, r: 6.5, fill: '#4778f5', stroke: '#2247a8', 'stroke-width': 2 })
+    );
+  } else if (type === 'in') {
+    svg.append(
+      svgEl('rect', { x: 16, y: 16, width: 28, height: 20, rx: 4, fill: '#c88d52', stroke: '#8c5828', 'stroke-width': 2 }),
+      svgEl('circle', { cx: 30, cy: 17, r: 7, fill: '#32b982', stroke: '#16754e', 'stroke-width': 2 }),
+      svgEl('rect', { x: 16, y: 20, width: 28, height: 16, rx: 3, fill: '#e0ab72', stroke: '#8c5828', 'stroke-width': 2 })
+    );
+  } else {
+    svg.append(
+      svgEl('rect', { x: 10, y: 16, width: 22, height: 20, rx: 4, fill: '#d6a168', stroke: '#8c5828', 'stroke-width': 2 }),
+      svgEl('circle', { cx: 44, cy: 29, r: 6.5, fill: '#ffb703', stroke: '#b37400', 'stroke-width': 2 }),
+      svgEl('path', { d: 'M34 29 L36 29', stroke: '#4778f5', 'stroke-width': 2.5, 'stroke-linecap': 'round' })
+    );
+  }
+  return svg;
+}
+
+// Draw cute subject characters/objects centered around (0,0)
+function drawSubject(type, scale = 1) {
+  const g = svgEl('g', { transform: `scale(${scale})` });
+
+  if (type === 'cat') {
+    g.append(
+      svgEl('polygon', { points: '-16,-10 -10,-26 -2,-14', fill: '#ff9f43', stroke: '#c76d16', 'stroke-width': 2 }),
+      svgEl('polygon', { points: '16,-10 10,-26 2,-14', fill: '#ff9f43', stroke: '#c76d16', 'stroke-width': 2 }),
+      svgEl('circle', { cx: 0, cy: 0, r: 18, fill: '#ffb15e', stroke: '#c76d16', 'stroke-width': 2.2 }),
+      svgEl('circle', { cx: -6, cy: -3, r: 2.6, fill: '#1e293b' }),
+      svgEl('circle', { cx: 6, cy: -3, r: 2.6, fill: '#1e293b' }),
+      svgEl('polygon', { points: '-3,3 3,3 0,6', fill: '#ff5e7e' }),
+      svgEl('path', { d: 'M-5 8 Q0 12 5 8', fill: 'none', stroke: '#7c3f08', 'stroke-width': 2, 'stroke-linecap': 'round' }),
+      svgEl('path', { d: 'M-22 1 L-12 2 M-22 6 L-12 5 M22 1 L12 2 M22 6 L12 5', stroke: '#7c3f08', 'stroke-width': 1.6, 'stroke-linecap': 'round' })
+    );
+  } else if (type === 'dog') {
+    g.append(
+      svgEl('ellipse', { cx: -17, cy: -2, rx: 6, ry: 12, transform: 'rotate(18 -17 -2)', fill: '#8d5524', stroke: '#5c3310', 'stroke-width': 2 }),
+      svgEl('ellipse', { cx: 17, cy: -2, rx: 6, ry: 12, transform: 'rotate(-18 17 -2)', fill: '#8d5524', stroke: '#5c3310', 'stroke-width': 2 }),
+      svgEl('circle', { cx: 0, cy: 0, r: 18, fill: '#c68642', stroke: '#5c3310', 'stroke-width': 2.2 }),
+      svgEl('ellipse', { cx: 0, cy: 6, rx: 9, ry: 7, fill: '#f1c27d' }),
+      svgEl('circle', { cx: -6, cy: -4, r: 2.6, fill: '#1e293b' }),
+      svgEl('circle', { cx: 6, cy: -4, r: 2.6, fill: '#1e293b' }),
+      svgEl('ellipse', { cx: 0, cy: 3, rx: 4, ry: 3, fill: '#2b180a' }),
+      svgEl('path', { d: 'M-4 9 Q0 13 4 9', fill: 'none', stroke: '#5c3310', 'stroke-width': 2, 'stroke-linecap': 'round' })
+    );
+  } else if (type === 'ball') {
+    g.append(
+      svgEl('circle', { cx: 0, cy: 0, r: 17, fill: '#ff5964', stroke: '#b51d29', 'stroke-width': 2.2 }),
+      svgEl('path', { d: 'M-12 -11 Q0 -2 12 -11', fill: 'none', stroke: '#ffe74c', 'stroke-width': 4 }),
+      svgEl('path', { d: 'M-12 11 Q0 2 12 11', fill: 'none', stroke: '#35a7ff', 'stroke-width': 4 }),
+      svgEl('circle', { cx: -5, cy: -6, r: 3, fill: '#ffffffaa' })
+    );
+  } else if (type === 'apple') {
+    g.append(
+      svgEl('path', { d: 'M0 -14 C-12 -18 -19 -6 -16 7 C-14 16 -5 19 0 16 C5 19 14 16 16 7 C19 -6 12 -18 0 -14 Z', fill: '#ef233c', stroke: '#9b0d1e', 'stroke-width': 2 }),
+      svgEl('path', { d: 'M0 -14 Q2 -22 6 -23', fill: 'none', stroke: '#6f4518', 'stroke-width': 3, 'stroke-linecap': 'round' }),
+      svgEl('ellipse', { cx: 8, cy: -19, rx: 6, ry: 3.5, transform: 'rotate(-22 8 -19)', fill: '#38b000' }),
+      svgEl('circle', { cx: -6, cy: -5, r: 2.5, fill: '#ffffff99' })
+    );
+  } else if (type === 'book') {
+    g.append(
+      svgEl('rect', { x: -18, y: -11, width: 36, height: 22, rx: 4, fill: '#4361ee', stroke: '#23358c', 'stroke-width': 2.2 }),
+      svgEl('rect', { x: -14, y: -7, width: 28, height: 14, rx: 2, fill: '#f8f9fa' }),
+      svgEl('line', { x1: 0, y1: -7, x2: 0, y2: 7, stroke: '#adb5bd', 'stroke-width': 2 }),
+      svgEl('line', { x1: -10, y1: -2, x2: -3, y2: -2, stroke: '#4361ee', 'stroke-width': 1.8 }),
+      svgEl('line', { x1: 3, y1: -2, x2: 10, y2: -2, stroke: '#4361ee', 'stroke-width': 1.8 })
+    );
+  } else if (type === 'frog') {
+    g.append(
+      svgEl('circle', { cx: -9, cy: -14, r: 6.5, fill: '#52b788', stroke: '#1b4332', 'stroke-width': 2 }),
+      svgEl('circle', { cx: 9, cy: -14, r: 6.5, fill: '#52b788', stroke: '#1b4332', 'stroke-width': 2 }),
+      svgEl('circle', { cx: -9, cy: -14, r: 3.2, fill: '#fff' }),
+      svgEl('circle', { cx: 9, cy: -14, r: 3.2, fill: '#fff' }),
+      svgEl('circle', { cx: -9, cy: -14, r: 1.7, fill: '#111' }),
+      svgEl('circle', { cx: 9, cy: -14, r: 1.7, fill: '#111' }),
+      svgEl('ellipse', { cx: 0, cy: 1, rx: 18, ry: 14, fill: '#74c69d', stroke: '#1b4332', 'stroke-width': 2.2 }),
+      svgEl('path', { d: 'M-9 3 Q0 11 9 3', fill: 'none', stroke: '#1b4332', 'stroke-width': 2.2, 'stroke-linecap': 'round' })
+    );
+  } else if (type === 'bird') {
+    g.append(
+      svgEl('ellipse', { cx: 0, cy: 2, rx: 15, ry: 13, fill: '#4cc9f0', stroke: '#1d6fa5', 'stroke-width': 2.2 }),
+      svgEl('ellipse', { cx: -3, cy: 4, rx: 8, ry: 5, transform: 'rotate(-15 -3 4)', fill: '#3a86ff' }),
+      svgEl('circle', { cx: 7, cy: -3, r: 2.5, fill: '#1e293b' }),
+      svgEl('polygon', { points: '14,-2 22,1 14,4', fill: '#ffb703', stroke: '#b37400', 'stroke-width': 1.5 })
+    );
+  } else if (type === 'bear') {
+    g.append(
+      svgEl('circle', { cx: -13, cy: -13, r: 7, fill: '#9c6644', stroke: '#582f0e', 'stroke-width': 2 }),
+      svgEl('circle', { cx: 13, cy: -13, r: 7, fill: '#9c6644', stroke: '#582f0e', 'stroke-width': 2 }),
+      svgEl('circle', { cx: 0, cy: 1, r: 17, fill: '#b08968', stroke: '#582f0e', 'stroke-width': 2.2 }),
+      svgEl('ellipse', { cx: 0, cy: 6, rx: 8, ry: 6, fill: '#ede0d4' }),
+      svgEl('circle', { cx: -6, cy: -3, r: 2.4, fill: '#1e293b' }),
+      svgEl('circle', { cx: 6, cy: -3, r: 2.4, fill: '#1e293b' }),
+      svgEl('circle', { cx: 0, cy: 4, r: 3, fill: '#3d220c' })
+    );
+  } else if (type === 'car') {
+    g.append(
+      svgEl('path', { d: 'M-16 0 L-10 -12 L10 -12 L16 0 Z', fill: '#ff6b6b', stroke: '#b51d29', 'stroke-width': 2 }),
+      svgEl('rect', { x: -22, y: -1, width: 44, height: 13, rx: 5, fill: '#ff4d6d', stroke: '#b51d29', 'stroke-width': 2 }),
+      svgEl('rect', { x: -8, y: -9, width: 16, height: 7, rx: 2, fill: '#caf0f8' }),
+      svgEl('circle', { cx: -12, cy: 13, r: 5.5, fill: '#2b2d42' }),
+      svgEl('circle', { cx: 12, cy: 13, r: 5.5, fill: '#2b2d42' })
+    );
+  } else if (type === 'cup') {
+    g.append(
+      svgEl('path', { d: 'M11 -6 C19 -6 19 8 11 8', fill: 'none', stroke: '#3a86ff', 'stroke-width': 3.5, 'stroke-linecap': 'round' }),
+      svgEl('path', { d: 'M-12 -11 L-9 13 C-9 15 9 15 9 13 L12 -11 Z', fill: '#4cc9f0', stroke: '#1d6fa5', 'stroke-width': 2 }),
+      svgEl('ellipse', { cx: 0, cy: -11, rx: 12, ry: 3.5, fill: '#90e0ef', stroke: '#1d6fa5', 'stroke-width': 1.8 })
+    );
+  } else if (type === 'fish') {
+    g.append(
+      svgEl('polygon', { points: '-12,0 -21,-9 -21,9', fill: '#ff9f1c', stroke: '#b36200', 'stroke-width': 1.8 }),
+      svgEl('ellipse', { cx: 2, cy: 0, rx: 14, ry: 10, fill: '#ffbf69', stroke: '#b36200', 'stroke-width': 2 }),
+      svgEl('circle', { cx: 8, cy: -2, r: 2.3, fill: '#1e293b' }),
+      svgEl('path', { d: 'M2 -3 Q-2 0 2 3', fill: 'none', stroke: '#b36200', 'stroke-width': 1.8, 'stroke-linecap': 'round' })
+    );
+  } else if (type === 'star') {
+    g.append(
+      svgEl('polygon', {
+        points: '0,-19 5.5,-6.5 19,-5 8.5,4 11.5,17.5 0,10.5 -11.5,17.5 -8.5,4 -19,-5 -5.5,-6.5',
+        fill: '#ffd166',
+        stroke: '#d98a00',
+        'stroke-width': 2,
+        'stroke-linejoin': 'round'
+      }),
+      svgEl('circle', { cx: -4, cy: -2, r: 1.8, fill: '#1e293b' }),
+      svgEl('circle', { cx: 4, cy: -2, r: 1.8, fill: '#1e293b' }),
+      svgEl('path', { d: 'M-3 3 Q0 6 3 3', fill: 'none', stroke: '#7c4d00', 'stroke-width': 1.8, 'stroke-linecap': 'round' })
+    );
+  }
+  return g;
+}
+
+// Render full 280x210 SVG illustration showing the exact spatial relationship
+function createSceneSvg(scene) {
+  const svg = svgEl('svg', { viewBox: '0 0 280 210', role: 'img', 'aria-label': scene.fullHe });
+
+  svg.append(
+    svgEl('rect', { x: 0, y: 0, width: 280, height: 158, fill: '#eaf6ff' }),
+    svgEl('rect', { x: 0, y: 158, width: 280, height: 52, fill: '#d6f5df' }),
+    svgEl('line', { x1: 0, y1: 158, x2: 280, y2: 158, stroke: '#9cdbb0', 'stroke-width': 3 }),
+    svgEl('circle', { cx: 42, cy: 32, r: 12, fill: '#ffffffcc' }),
+    svgEl('circle', { cx: 56, cy: 30, r: 15, fill: '#ffffffcc' }),
+    svgEl('circle', { cx: 70, cy: 33, r: 11, fill: '#ffffffcc' })
+  );
+
+  const sub = drawSubject(scene.subject, 1);
+
+  if (scene.container === 'box') {
+    if (scene.prep === 'In') {
+      svg.append(
+        svgEl('polygon', { points: '88,105 104,88 176,88 192,105', fill: '#b87a3d', stroke: '#7a491d', 'stroke-width': 2.5 }),
+        svgEl('rect', { x: 88, y: 105, width: 104, height: 66, fill: '#c6894b', stroke: '#7a491d', 'stroke-width': 2.5 })
+      );
+      sub.setAttribute('transform', 'translate(140, 102) scale(1.05)');
+      svg.append(sub);
+      svg.append(
+        svgEl('rect', { x: 88, y: 112, width: 104, height: 60, rx: 4, fill: '#e0a568', stroke: '#7a491d', 'stroke-width': 2.5 }),
+        svgEl('polygon', { points: '88,112 76,126 178,126 192,112', fill: '#ebb67e', stroke: '#7a491d', 'stroke-width': 2 })
+      );
+    } else if (scene.prep === 'Near') {
+      svg.append(
+        svgEl('rect', { x: 46, y: 102, width: 92, height: 68, rx: 6, fill: '#e0a568', stroke: '#7a491d', 'stroke-width': 2.5 }),
+        svgEl('line', { x1: 46, y1: 124, x2: 138, y2: 124, stroke: '#7a491d', 'stroke-width': 2.5 }),
+        svgEl('line', { x1: 92, y1: 102, x2: 92, y2: 124, stroke: '#7a491d', 'stroke-width': 2.5 })
+      );
+      sub.setAttribute('transform', 'translate(194, 148) scale(1.05)');
+      svg.append(sub);
+    }
+  } else if (scene.container === 'cup') {
+    svg.append(
+      svgEl('path', { d: 'M182 114 C205 114 205 154 182 154', fill: 'none', stroke: '#4778f5', 'stroke-width': 9, 'stroke-linecap': 'round' }),
+      svgEl('ellipse', { cx: 140, cy: 102, rx: 44, ry: 12, fill: '#355ec9', stroke: '#233e8c', 'stroke-width': 2.5 })
+    );
+    sub.setAttribute('transform', 'translate(140, 96) scale(1.05)');
+    svg.append(sub);
+    svg.append(
+      svgEl('path', { d: 'M96 102 L104 168 C104 174 176 174 176 168 L184 102 Q140 114 96 102 Z', fill: '#5b8df7', stroke: '#233e8c', 'stroke-width': 2.5 })
+    );
+  } else if (scene.container === 'hat') {
+    svg.append(
+      svgEl('ellipse', { cx: 140, cy: 104, rx: 66, ry: 16, fill: '#6c3fc5', stroke: '#3f1d82', 'stroke-width': 2.5 }),
+      svgEl('ellipse', { cx: 140, cy: 104, rx: 42, ry: 10, fill: '#2c1259' })
+    );
+    sub.setAttribute('transform', 'translate(140, 96) scale(1.05)');
+    svg.append(sub);
+    svg.append(
+      svgEl('path', { d: 'M98 106 L106 168 C106 174 174 174 174 168 L182 106 Q140 116 98 106 Z', fill: '#7e4ce0', stroke: '#3f1d82', 'stroke-width': 2.5 }),
+      svgEl('rect', { x: 102, y: 142, width: 76, height: 12, fill: '#ffd166' })
+    );
+  } else if (scene.container === 'doghouse') {
+    svg.append(
+      svgEl('rect', { x: 82, y: 92, width: 116, height: 80, rx: 4, fill: '#f4a261', stroke: '#8d4916', 'stroke-width': 2.5 }),
+      svgEl('polygon', { points: '70,95 140,42 210,95', fill: '#e76f51', stroke: '#8d4916', 'stroke-width': 2.5 }),
+      svgEl('path', { d: 'M112 172 L112 126 A28 28 0 0 1 168 126 L168 172 Z', fill: '#3d220c' })
+    );
+    sub.setAttribute('transform', 'translate(140, 146) scale(1.05)');
+    svg.append(sub);
+  } else if (scene.container === 'table') {
+    svg.append(
+      svgEl('rect', { x: 68, y: 106, width: 12, height: 68, rx: 3, fill: '#8c5828' }),
+      svgEl('rect', { x: 200, y: 106, width: 12, height: 68, rx: 3, fill: '#8c5828' }),
+      svgEl('rect', { x: 54, y: 94, width: 172, height: 15, rx: 6, fill: '#b87a3d', stroke: '#6e4119', 'stroke-width': 2.5 })
+    );
+    if (scene.prep === 'On') {
+      sub.setAttribute('transform', 'translate(140, 76) scale(1.05)');
+    } else if (scene.prep === 'Under') {
+      sub.setAttribute('transform', 'translate(140, 152) scale(1.05)');
+    }
+    svg.append(sub);
+  } else if (scene.container === 'chair') {
+    if (scene.prep === 'Near') {
+      svg.append(
+        svgEl('rect', { x: 56, y: 54, width: 10, height: 120, rx: 3, fill: '#8c5828' }),
+        svgEl('rect', { x: 56, y: 62, width: 64, height: 14, rx: 4, fill: '#b87a3d', stroke: '#6e4119', 'stroke-width': 2 }),
+        svgEl('rect', { x: 110, y: 112, width: 10, height: 62, rx: 3, fill: '#8c5828' }),
+        svgEl('rect', { x: 52, y: 106, width: 72, height: 12, rx: 5, fill: '#c6894b', stroke: '#6e4119', 'stroke-width': 2.2 })
+      );
+      sub.setAttribute('transform', 'translate(188, 150) scale(1.1)');
+      svg.append(sub);
+    } else {
+      svg.append(
+        svgEl('rect', { x: 92, y: 52, width: 12, height: 122, rx: 3, fill: '#8c5828' }),
+        svgEl('rect', { x: 92, y: 60, width: 84, height: 16, rx: 4, fill: '#b87a3d', stroke: '#6e4119', 'stroke-width': 2 }),
+        svgEl('rect', { x: 164, y: 112, width: 12, height: 62, rx: 3, fill: '#8c5828' }),
+        svgEl('rect', { x: 88, y: 106, width: 92, height: 13, rx: 5, fill: '#c6894b', stroke: '#6e4119', 'stroke-width': 2.2 })
+      );
+      if (scene.prep === 'On') {
+        sub.setAttribute('transform', 'translate(136, 94) scale(1.05)');
+      } else if (scene.prep === 'Under') {
+        sub.setAttribute('transform', 'translate(134, 154) scale(1.02)');
+      }
+      svg.append(sub);
+    }
+  } else if (scene.container === 'bed') {
+    svg.append(
+      svgEl('rect', { x: 46, y: 74, width: 12, height: 100, rx: 4, fill: '#6c5ce7' }),
+      svgEl('rect', { x: 222, y: 94, width: 12, height: 80, rx: 4, fill: '#6c5ce7' }),
+      svgEl('rect', { x: 54, y: 118, width: 172, height: 22, rx: 6, fill: '#a29bfe', stroke: '#4834d4', 'stroke-width': 2 }),
+      svgEl('rect', { x: 62, y: 104, width: 34, height: 16, rx: 6, fill: '#ffffff', stroke: '#dfe6e9', 'stroke-width': 2 }),
+      svgEl('rect', { x: 96, y: 108, width: 126, height: 16, rx: 5, fill: '#ff7675' })
+    );
+    if (scene.prep === 'On') {
+      sub.setAttribute('transform', 'translate(154, 90) scale(1.05)');
+    } else if (scene.prep === 'Under') {
+      sub.setAttribute('transform', 'translate(142, 157) scale(0.95)');
+    }
+    svg.append(sub);
+  } else if (scene.container === 'tree') {
+    if (scene.prep === 'Near') {
+      svg.append(
+        svgEl('rect', { x: 76, y: 96, width: 22, height: 76, rx: 4, fill: '#8d5524' }),
+        svgEl('circle', { cx: 87, cy: 74, r: 36, fill: '#40916c' }),
+        svgEl('circle', { cx: 64, cy: 84, r: 24, fill: '#52b788' }),
+        svgEl('circle', { cx: 110, cy: 84, r: 24, fill: '#52b788' })
+      );
+      sub.setAttribute('transform', 'translate(188, 150) scale(1.05)');
+      svg.append(sub);
+    } else {
+      svg.append(
+        svgEl('rect', { x: 128, y: 96, width: 24, height: 76, rx: 4, fill: '#8d5524' }),
+        svgEl('circle', { cx: 140, cy: 68, r: 42, fill: '#40916c' }),
+        svgEl('circle', { cx: 110, cy: 80, r: 28, fill: '#52b788' }),
+        svgEl('circle', { cx: 170, cy: 80, r: 28, fill: '#52b788' })
+      );
+      if (scene.prep === 'On') {
+        sub.setAttribute('transform', 'translate(142, 34) scale(1)');
+      } else if (scene.prep === 'Under') {
+        sub.setAttribute('transform', 'translate(184, 154) scale(0.95)');
+      }
+      svg.append(sub);
+    }
+  } else if (scene.container === 'house') {
+    svg.append(
+      svgEl('rect', { x: 42, y: 94, width: 102, height: 78, rx: 4, fill: '#ffe599', stroke: '#b38600', 'stroke-width': 2.5 }),
+      svgEl('polygon', { points: '32,96 93,46 154,96', fill: '#ef476f', stroke: '#9e193b', 'stroke-width': 2.5 }),
+      svgEl('rect', { x: 78, y: 126, width: 28, height: 46, rx: 3, fill: '#8d5524' }),
+      svgEl('rect', { x: 114, y: 112, width: 20, height: 20, rx: 3, fill: '#90e0ef', stroke: '#0077b6', 'stroke-width': 2 })
+    );
+    sub.setAttribute('transform', 'translate(204, 150) scale(1.05)');
+    svg.append(sub);
+  } else if (scene.container === 'bowl') {
+    svg.append(
+      svgEl('circle', { cx: 140, cy: 122, r: 52, fill: '#d8f3ff', stroke: '#4ea8de', 'stroke-width': 3 }),
+      svgEl('path', { d: 'M91 114 Q140 124 189 114 A50 50 0 0 1 91 114 Z', fill: '#72efdd88' }),
+      svgEl('ellipse', { cx: 140, cy: 74, rx: 32, ry: 7, fill: '#ffffffaa', stroke: '#4ea8de', 'stroke-width': 2.5 }),
+      svgEl('rect', { x: 112, y: 170, width: 56, height: 8, rx: 4, fill: '#4ea8de' })
+    );
+    sub.setAttribute('transform', 'translate(142, 134) scale(1.05)');
+    svg.append(sub);
+  }
+
+  return svg;
+}
+
+// 100% solid-color, zero-defs Marvel & comic superhero portraits for guaranteed visibility in every browser
+function createHeroSvg(kind, sizeClass = '') {
+  const svg = svgEl('svg', {
+    viewBox: '0 0 120 120',
+    class: 'hero-svg' + (sizeClass ? ' ' + sizeClass : ''),
+    'aria-hidden': 'true'
+  });
+
+  const bgColors = {
+    spider: '#2b4c7e',
+    iron: '#7f1d1d',
+    cap: '#1e3a8a',
+    thor: '#1d4ed8',
+    hulk: '#14532d',
+    panther: '#3b0764',
+    strange: '#4c1d95',
+    scarlet: '#881337',
+    bat: '#1e293b',
+    super: '#0284c7',
+    flash: '#b91c1c',
+    ghost: '#312e81'
+  };
+
+  // Medallion background circle
+  svg.append(
+    svgEl('circle', { cx: 60, cy: 60, r: 56, fill: bgColors[kind] || '#2b4c7e', stroke: '#ffffff', 'stroke-width': 4 }),
+    svgEl('circle', { cx: 60, cy: 60, r: 50, fill: 'none', stroke: '#ffffff44', 'stroke-width': 2 })
+  );
+
+  if (kind === 'spider') {
+    // 1. Spider-Hero
+    svg.append(
+      svgEl('path', { d: 'M20 102 C26 82, 94 82, 100 102 A50 50 0 0 1 20 102 Z', fill: '#1d4ed8', stroke: '#0f172a', 'stroke-width': 2.5 }),
+      svgEl('path', { d: 'M36 86 L60 108 L84 86 C74 83, 46 83, 36 86 Z', fill: '#ef4444', stroke: '#0f172a', 'stroke-width': 2 }),
+      svgEl('ellipse', { cx: 60, cy: 97, rx: 4, ry: 6, fill: '#0f172a' }),
+      svgEl('path', { d: 'M56 94 L47 90 M56 97 L46 97 M56 100 L48 104 M64 94 L73 90 M64 97 L74 97 M64 100 L72 104', stroke: '#0f172a', 'stroke-width': 1.8, 'stroke-linecap': 'round' }),
+      svgEl('ellipse', { cx: 60, cy: 52, rx: 27, ry: 33, fill: '#ef4444', stroke: '#0f172a', 'stroke-width': 2.8 }),
+      svgEl('path', { d: 'M60 19 L60 85 M33 52 L87 52 M40 28 L80 76 M80 28 L40 76', stroke: '#0f172a', 'stroke-width': 1.4 }),
+      svgEl('ellipse', { cx: 60, cy: 52, rx: 14, ry: 18, fill: 'none', stroke: '#0f172a', 'stroke-width': 1.3 }),
+      svgEl('ellipse', { cx: 60, cy: 52, rx: 22, ry: 27, fill: 'none', stroke: '#0f172a', 'stroke-width': 1.3 }),
+      svgEl('path', { d: 'M36 49 C38 38, 52 40, 55 52 C49 58, 38 56, 36 49 Z', fill: '#ffffff', stroke: '#0f172a', 'stroke-width': 3.5 }),
+      svgEl('path', { d: 'M84 49 C82 38, 68 40, 65 52 C71 58, 82 56, 84 49 Z', fill: '#ffffff', stroke: '#0f172a', 'stroke-width': 3.5 })
+    );
+  } else if (kind === 'iron') {
+    // 2. Iron Hero
+    svg.append(
+      svgEl('path', { d: 'M20 102 C26 82, 94 82, 100 102 A50 50 0 0 1 20 102 Z', fill: '#dc2626', stroke: '#450a0a', 'stroke-width': 2.5 }),
+      svgEl('polygon', { points: '25,90 43,85 46,98 24,101', fill: '#facc15', stroke: '#78350f', 'stroke-width': 1.8 }),
+      svgEl('polygon', { points: '95,90 77,85 74,98 96,101', fill: '#facc15', stroke: '#78350f', 'stroke-width': 1.8 }),
+      svgEl('circle', { cx: 60, cy: 96, r: 10, fill: '#38bdf8', stroke: '#ffffff', 'stroke-width': 2.5 }),
+      svgEl('circle', { cx: 60, cy: 96, r: 5, fill: '#e0f2fe' }),
+      svgEl('path', { d: 'M34 44 C34 21, 86 21, 86 44 L83 72 C77 83, 43 83, 37 72 Z', fill: '#dc2626', stroke: '#450a0a', 'stroke-width': 2.6 }),
+      svgEl('path', { d: 'M41 39 L53 43 L60 33 L67 43 L79 39 L77 68 L68 78 L52 78 L43 68 Z', fill: '#facc15', stroke: '#78350f', 'stroke-width': 2 }),
+      svgEl('polygon', { points: '43,49 55,52 54,57 43,54', fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 1.8 }),
+      svgEl('polygon', { points: '77,49 65,52 66,57 77,54', fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 1.8 }),
+      svgEl('path', { d: 'M49 69 L71 69', stroke: '#78350f', 'stroke-width': 2.5, 'stroke-linecap': 'round' })
+    );
+  } else if (kind === 'cap') {
+    // 3. Captain Shield
+    svg.append(
+      svgEl('path', { d: 'M20 102 C26 82, 94 82, 100 102 A50 50 0 0 1 20 102 Z', fill: '#2563eb', stroke: '#172554', 'stroke-width': 2.5 }),
+      svgEl('ellipse', { cx: 60, cy: 50, rx: 26, ry: 31, fill: '#fed7aa', stroke: '#7c2d12', 'stroke-width': 2.2 }),
+      svgEl('path', { d: 'M34 50 C34 19, 86 19, 86 50 L83 57 L74 52 L46 52 L37 57 Z', fill: '#2563eb', stroke: '#172554', 'stroke-width': 2.4 }),
+      svgEl('path', { d: 'M55 36 L60 25 L65 36 M56.5 33 L63.5 33', fill: 'none', stroke: '#ffffff', 'stroke-width': 2.6, 'stroke-linecap': 'round' }),
+      svgEl('polygon', { points: '33,41 23,35 29,45', fill: '#ffffff', stroke: '#1e3a8a', 'stroke-width': 1.4 }),
+      svgEl('polygon', { points: '87,41 97,35 91,45', fill: '#ffffff', stroke: '#1e3a8a', 'stroke-width': 1.4 }),
+      svgEl('circle', { cx: 49, cy: 47, r: 3, fill: '#1e293b' }),
+      svgEl('circle', { cx: 71, cy: 47, r: 3, fill: '#1e293b' }),
+      svgEl('path', { d: 'M52 65 Q60 70 68 65', fill: 'none', stroke: '#7c2d12', 'stroke-width': 2.3, 'stroke-linecap': 'round' }),
+      svgEl('circle', { cx: 60, cy: 93, r: 19, fill: '#dc2626', stroke: '#7f1d1d', 'stroke-width': 2 }),
+      svgEl('circle', { cx: 60, cy: 93, r: 14, fill: '#ffffff' }),
+      svgEl('circle', { cx: 60, cy: 93, r: 9.5, fill: '#dc2626' }),
+      svgEl('circle', { cx: 60, cy: 93, r: 5.5, fill: '#1d4ed8' }),
+      svgEl('polygon', { points: '60,87.5 61.5,91.2 65.5,91.2 62.2,93.5 63.4,97.2 60,95 56.6,97.2 57.8,93.5 54.5,91.2 58.5,91.2', fill: '#ffffff' })
+    );
+  } else if (kind === 'thor') {
+    // 4. Thunder God
+    svg.append(
+      svgEl('path', { d: 'M18 102 L28 80 L92 80 L102 102 A50 50 0 0 1 18 102 Z', fill: '#dc2626' }),
+      svgEl('path', { d: 'M24 102 C30 82, 90 82, 96 102 A50 50 0 0 1 24 102 Z', fill: '#1e293b', stroke: '#0f172a', 'stroke-width': 2 }),
+      svgEl('circle', { cx: 45, cy: 92, r: 5.5, fill: '#e2e8f0', stroke: '#334155', 'stroke-width': 1.5 }),
+      svgEl('circle', { cx: 75, cy: 92, r: 5.5, fill: '#e2e8f0', stroke: '#334155', 'stroke-width': 1.5 }),
+      svgEl('path', { d: 'M30 42 C24 68, 28 86, 38 88 L82 88 C92 86, 96 68, 90 42 Z', fill: '#facc15' }),
+      svgEl('ellipse', { cx: 60, cy: 53, rx: 23, ry: 28, fill: '#fed7aa', stroke: '#7c2d12', 'stroke-width': 2 }),
+      svgEl('path', { d: 'M35 44 C35 20, 85 20, 85 44 L60 40 Z', fill: '#cbd5e1', stroke: '#334155', 'stroke-width': 2.2 }),
+      svgEl('polygon', { points: '35,38 17,21 27,42', fill: '#f8fafc', stroke: '#334155', 'stroke-width': 1.8 }),
+      svgEl('polygon', { points: '85,38 103,21 93,42', fill: '#f8fafc', stroke: '#334155', 'stroke-width': 1.8 }),
+      svgEl('circle', { cx: 50, cy: 51, r: 3.2, fill: '#38bdf8', stroke: '#0369a1', 'stroke-width': 1 }),
+      svgEl('circle', { cx: 70, cy: 51, r: 3.2, fill: '#38bdf8', stroke: '#0369a1', 'stroke-width': 1 }),
+      svgEl('path', { d: 'M51 67 Q60 72 69 67', fill: 'none', stroke: '#7c2d12', 'stroke-width': 2.3, 'stroke-linecap': 'round' }),
+      svgEl('polyline', { points: '19,62 27,68 21,74 29,81', fill: 'none', stroke: '#fde047', 'stroke-width': 2.8, 'stroke-linecap': 'round' }),
+      svgEl('polyline', { points: '101,62 93,68 99,74 91,81', fill: 'none', stroke: '#fde047', 'stroke-width': 2.8, 'stroke-linecap': 'round' })
+    );
+  } else if (kind === 'hulk') {
+    // 5. Green Titan
+    svg.append(
+      svgEl('path', { d: 'M16 100 C22 78, 98 78, 104 100 A50 50 0 0 1 16 100 Z', fill: '#22c55e', stroke: '#14532d', 'stroke-width': 2.6 }),
+      svgEl('path', { d: 'M42 84 L60 98 L78 84 L84 102 L36 102 Z', fill: '#7e22ce' }),
+      svgEl('rect', { x: 33, y: 24, width: 54, height: 58, rx: 17, fill: '#4ade80', stroke: '#14532d', 'stroke-width': 2.6 }),
+      svgEl('path', { d: 'M31 40 C29 17, 91 17, 89 40 L81 32 L72 38 L60 30 L48 38 L39 32 Z', fill: '#1e293b' }),
+      svgEl('path', { d: 'M42 44 L55 48 M78 44 L65 48', stroke: '#052e16', 'stroke-width': 3.5, 'stroke-linecap': 'round' }),
+      svgEl('circle', { cx: 48, cy: 51, r: 3.3, fill: '#ffffff' }),
+      svgEl('circle', { cx: 72, cy: 51, r: 3.3, fill: '#ffffff' }),
+      svgEl('circle', { cx: 48, cy: 51, r: 1.8, fill: '#14532d' }),
+      svgEl('circle', { cx: 72, cy: 51, r: 1.8, fill: '#14532d' }),
+      svgEl('path', { d: 'M44 67 Q60 74 76 67 L74 73 Q60 78 46 73 Z', fill: '#ffffff', stroke: '#052e16', 'stroke-width': 2 })
+    );
+  } else if (kind === 'panther') {
+    // 6. Black Panther
+    svg.append(
+      svgEl('path', { d: 'M20 102 C26 82, 94 82, 100 102 A50 50 0 0 1 20 102 Z', fill: '#18181b', stroke: '#000000', 'stroke-width': 2.5 }),
+      svgEl('path', { d: 'M36 86 Q60 106 84 86', fill: 'none', stroke: '#a855f7', 'stroke-width': 3 }),
+      svgEl('polygon', { points: '45,91 48,99 51,93', fill: '#f8fafc' }),
+      svgEl('polygon', { points: '55,95 57,103 60,96', fill: '#f8fafc' }),
+      svgEl('polygon', { points: '65,95 63,103 60,96', fill: '#f8fafc' }),
+      svgEl('polygon', { points: '75,91 72,99 69,93', fill: '#f8fafc' }),
+      svgEl('polygon', { points: '35,38 37,13 50,28', fill: '#18181b', stroke: '#000000', 'stroke-width': 2.2 }),
+      svgEl('polygon', { points: '85,38 83,13 70,28', fill: '#18181b', stroke: '#000000', 'stroke-width': 2.2 }),
+      svgEl('ellipse', { cx: 60, cy: 52, rx: 26, ry: 31, fill: '#27272a', stroke: '#000000', 'stroke-width': 2.6 }),
+      svgEl('path', { d: 'M44 33 L52 40 M76 33 L68 40 M39 61 L48 67 M81 61 L72 67', stroke: '#c084fc', 'stroke-width': 2, 'stroke-linecap': 'round' }),
+      svgEl('path', { d: 'M39 49 Q48 44 55 51 Q47 55 39 49 Z', fill: '#f3e8ff', stroke: '#a855f7', 'stroke-width': 1.8 }),
+      svgEl('path', { d: 'M81 49 Q72 44 65 51 Q73 55 81 49 Z', fill: '#f3e8ff', stroke: '#a855f7', 'stroke-width': 1.8 })
+    );
+  } else if (kind === 'strange') {
+    // 7. Doctor Mystic
+    svg.append(
+      svgEl('polygon', { points: '20,102 26,58 43,70 77,70 94,58 100,102', fill: '#dc2626', stroke: '#7f1d1d', 'stroke-width': 2.4 }),
+      svgEl('path', { d: 'M28 102 L36 80 L84 80 L92 102 A50 50 0 0 1 28 102 Z', fill: '#1d4ed8' }),
+      svgEl('circle', { cx: 60, cy: 93, r: 8.5, fill: '#facc15', stroke: '#78350f', 'stroke-width': 1.8 }),
+      svgEl('ellipse', { cx: 60, cy: 93, rx: 4.5, ry: 2.8, fill: '#22c55e' }),
+      svgEl('ellipse', { cx: 60, cy: 51, rx: 23, ry: 28, fill: '#fed7aa', stroke: '#7c2d12', 'stroke-width': 2 }),
+      svgEl('path', { d: 'M36 46 C35 21, 85 21, 84 46 C79 32, 41 32, 36 46 Z', fill: '#1e293b' }),
+      svgEl('path', { d: 'M36 44 L39 52 M84 44 L81 52', stroke: '#e2e8f0', 'stroke-width': 3, 'stroke-linecap': 'round' }),
+      svgEl('circle', { cx: 50, cy: 50, r: 2.8, fill: '#1e293b' }),
+      svgEl('circle', { cx: 70, cy: 50, r: 2.8, fill: '#1e293b' }),
+      svgEl('path', { d: 'M53 66 Q60 63 67 66 M57 72 L63 72', stroke: '#1e293b', 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
+      svgEl('circle', { cx: 92, cy: 86, r: 12, fill: 'none', stroke: '#fde047', 'stroke-width': 2.4 }),
+      svgEl('rect', { x: 84, y: 78, width: 16, height: 16, fill: 'none', stroke: '#fb923c', 'stroke-width': 1.6, transform: 'rotate(45 92 86)' })
+    );
+  } else if (kind === 'scarlet') {
+    // 8. Scarlet Witch
+    svg.append(
+      svgEl('path', { d: 'M26 40 C20 72, 22 96, 34 104 L86 104 C98 96, 100 72, 94 40 Z', fill: '#7c2d12' }),
+      svgEl('path', { d: 'M24 102 C30 82, 90 82, 96 102 A50 50 0 0 1 24 102 Z', fill: '#e11d48', stroke: '#4c0519', 'stroke-width': 2.2 }),
+      svgEl('ellipse', { cx: 60, cy: 52, rx: 22, ry: 27, fill: '#fed7aa', stroke: '#7c2d12', 'stroke-width': 2 }),
+      svgEl('path', { d: 'M37 47 C39 24, 81 24, 83 47 C73 32, 47 32, 37 47 Z', fill: '#9a3412' }),
+      svgEl('polygon', { points: '38,41 44,21 53,34 60,25 67,34 76,21 82,41 74,43 60,35 46,43', fill: '#f43f5e', stroke: '#ffe4e6', 'stroke-width': 1.6 }),
+      svgEl('circle', { cx: 50, cy: 51, r: 3, fill: '#f43f5e' }),
+      svgEl('circle', { cx: 70, cy: 51, r: 3, fill: '#f43f5e' }),
+      svgEl('path', { d: 'M52 66 Q60 71 68 66', fill: 'none', stroke: '#881337', 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
+      svgEl('circle', { cx: 26, cy: 86, r: 9, fill: '#fb7185', stroke: '#ffe4e6', 'stroke-width': 2 }),
+      svgEl('circle', { cx: 94, cy: 86, r: 9, fill: '#fb7185', stroke: '#ffe4e6', 'stroke-width': 2 })
+    );
+  } else if (kind === 'bat') {
+    // 9. Bat Knight
+    svg.append(
+      svgEl('path', { d: 'M18 102 L28 80 L92 80 L102 102 A50 50 0 0 1 18 102 Z', fill: '#0f172a', stroke: '#020617', 'stroke-width': 2.4 }),
+      svgEl('ellipse', { cx: 60, cy: 95, rx: 15, ry: 8.5, fill: '#facc15', stroke: '#0f172a', 'stroke-width': 2 }),
+      svgEl('path', { d: 'M49 95 Q54 90 60 94 Q66 90 71 95 Q66 99 60 97 Q54 99 49 95 Z', fill: '#0f172a' }),
+      svgEl('polygon', { points: '35,42 36,10 47,30', fill: '#1e293b', stroke: '#020617', 'stroke-width': 2.2 }),
+      svgEl('polygon', { points: '85,42 84,10 73,30', fill: '#1e293b', stroke: '#020617', 'stroke-width': 2.2 }),
+      svgEl('ellipse', { cx: 60, cy: 52, rx: 26, ry: 31, fill: '#1e293b', stroke: '#020617', 'stroke-width': 2.5 }),
+      svgEl('path', { d: 'M42 57 L78 57 L74 75 Q60 84 46 75 Z', fill: '#fed7aa' }),
+      svgEl('polygon', { points: '41,47 54,51 43,53', fill: '#ffffff' }),
+      svgEl('polygon', { points: '79,47 66,51 77,53', fill: '#ffffff' }),
+      svgEl('path', { d: 'M51 68 L69 68', stroke: '#475569', 'stroke-width': 2.4, 'stroke-linecap': 'round' })
+    );
+  } else if (kind === 'super') {
+    // 10. Super Star
+    svg.append(
+      svgEl('path', { d: 'M18 102 L28 80 L92 80 L102 102 A50 50 0 0 1 18 102 Z', fill: '#dc2626' }),
+      svgEl('path', { d: 'M24 102 C30 82, 90 82, 96 102 A50 50 0 0 1 24 102 Z', fill: '#2563eb', stroke: '#1e3a8a', 'stroke-width': 2.4 }),
+      svgEl('polygon', { points: '60,85 75,94 60,105 45,94', fill: '#facc15', stroke: '#dc2626', 'stroke-width': 2.6 }),
+      svgEl('path', { d: 'M64 90 C57 89, 55 93, 60 94 C65 95, 63 100, 56 99', fill: 'none', stroke: '#dc2626', 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
+      svgEl('ellipse', { cx: 60, cy: 51, rx: 24, ry: 29, fill: '#fed7aa', stroke: '#7c2d12', 'stroke-width': 2 }),
+      svgEl('path', { d: 'M35 46 C34 19, 86 19, 85 46 C79 31, 41 31, 35 46 Z', fill: '#0f172a' }),
+      svgEl('path', { d: 'M58 31 Q53 39 61 40', fill: 'none', stroke: '#0f172a', 'stroke-width': 3.2, 'stroke-linecap': 'round' }),
+      svgEl('circle', { cx: 49, cy: 50, r: 3, fill: '#1d4ed8' }),
+      svgEl('circle', { cx: 71, cy: 50, r: 3, fill: '#1d4ed8' }),
+      svgEl('path', { d: 'M50 65 Q60 72 70 65', fill: 'none', stroke: '#7c2d12', 'stroke-width': 2.4, 'stroke-linecap': 'round' })
+    );
+  } else if (kind === 'flash') {
+    // 11. Flash Bolt
+    svg.append(
+      svgEl('path', { d: 'M20 102 C26 82, 94 82, 100 102 A50 50 0 0 1 20 102 Z', fill: '#dc2626', stroke: '#7f1d1d', 'stroke-width': 2.4 }),
+      svgEl('circle', { cx: 60, cy: 96, r: 11, fill: '#ffffff', stroke: '#facc15', 'stroke-width': 2.5 }),
+      svgEl('polygon', { points: '62,87 54,97 60,97 57,106 67,95 61,95', fill: '#eab308' }),
+      svgEl('ellipse', { cx: 60, cy: 51, rx: 25, ry: 30, fill: '#dc2626', stroke: '#7f1d1d', 'stroke-width': 2.4 }),
+      svgEl('path', { d: 'M43 57 L77 57 L73 74 Q60 83 47 74 Z', fill: '#fed7aa' }),
+      svgEl('polyline', { points: '35,50 20,40 28,38 16,28', fill: 'none', stroke: '#fde047', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+      svgEl('polyline', { points: '85,50 100,40 92,38 104,28', fill: 'none', stroke: '#fde047', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+      svgEl('circle', { cx: 49, cy: 49, r: 3, fill: '#ffffff' }),
+      svgEl('circle', { cx: 71, cy: 49, r: 3, fill: '#ffffff' }),
+      svgEl('path', { d: 'M51 66 Q60 71 69 66', fill: 'none', stroke: '#7c2d12', 'stroke-width': 2.3, 'stroke-linecap': 'round' })
+    );
+  } else {
+    // 12. Ghost Spider
+    svg.append(
+      svgEl('path', { d: 'M20 102 C26 82, 94 82, 100 102 A50 50 0 0 1 20 102 Z', fill: '#1e1b4b', stroke: '#ec4899', 'stroke-width': 2.5 }),
+      svgEl('polygon', { points: '38,85 60,106 82,85', fill: '#ffffff' }),
+      svgEl('path', { d: 'M26 58 C24 16, 96 16, 94 58 L88 86 L32 86 Z', fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2.5 }),
+      svgEl('path', { d: 'M32 56 C31 24, 89 24, 88 56 L83 81 L37 81 Z', fill: '#ec4899' }),
+      svgEl('ellipse', { cx: 60, cy: 53, rx: 23, ry: 27, fill: '#ffffff', stroke: '#334155', 'stroke-width': 2 }),
+      svgEl('path', { d: 'M60 26 L60 40 M43 35 L52 43 M77 35 L68 43', stroke: '#ec4899', 'stroke-width': 1.6 }),
+      svgEl('path', { d: 'M40 50 C42 40, 53 42, 56 52 C50 58, 42 56, 40 50 Z', fill: '#2dd4bf', stroke: '#1e1b4b', 'stroke-width': 3 }),
+      svgEl('path', { d: 'M80 50 C78 40, 67 42, 64 52 C70 58, 78 56, 80 50 Z', fill: '#2dd4bf', stroke: '#1e1b4b', 'stroke-width': 3 })
+    );
+  }
+
+  return svg;
+}
+
+const HEROES = [
+  { id: 'spider', title: 'ספיידר-גיבור', role: 'אלוף הקורים והזינוקים' },
+  { id: 'iron', title: 'גיבור הברזל', role: 'שריון טכנולוגי מתקדם' },
+  { id: 'cap', title: 'קפטן המגן', role: 'מנהיג הצוות האמיץ' },
+  { id: 'thor', title: 'אל הרעם', role: 'כוח הברק והפטיש' },
+  { id: 'hulk', title: 'הענק הירוק', role: 'עוצמה בלתי ניתנת לעצירה' },
+  { id: 'panther', title: 'הפנתר השחור', role: 'מהיר, חד וחכם' },
+  { id: 'strange', title: 'דוקטור הכשפים', role: 'אדון הקסם והממדים' },
+  { id: 'scarlet', title: 'המכשפה האדומה', role: 'קסם אנרגטי מופלא' },
+  { id: 'bat', title: 'אביר העטלף', role: 'בלש על ומגן הלילה' },
+  { id: 'super', title: 'סופר-כוכב', role: 'עף מעל העננים' },
+  { id: 'flash', title: 'גיבור הברק', role: 'המהיר ביותר בעולם' },
+  { id: 'ghost', title: 'גוסט-ספיידר', role: 'זריזה ומדויקת' }
+];
+
+const RANKS = [
+  { minXp: 0, label: '🌱 מגייס מתחיל' },
+  { minXp: 180, label: '🧭 סייר מיקומים' },
+  { minXp: 420, label: '⚔️ גיבור המרחב' },
+  { minXp: 700, label: '👑 אלוף מילות היחס' }
+];
+
+const BADGES = [
+  { id: 'first_step', icon: '🚀', name: 'צעד ראשון', desc: 'עניתם נכון על שאלה ראשונה' },
+  { id: 'streak_3', icon: '🔥', name: 'רצף לוהט', desc: 'הגעתם ל-3 תשובות נכונות ברצף' },
+  { id: 'sharp_eye', icon: '🎯', name: 'עין חדה', desc: '5 תשובות נכונות בניסיון הראשון' },
+  { id: 'goal_master', icon: '🏆', name: 'אלופי המיקום', desc: 'השלמתם את כל 15 השלבים!' }
+];
+
+const PRAISES = [
+  { english: 'Heroic job!', hebrew: 'עבודה של גיבור על!', title: 'מהלך של גיבור!' },
+  { english: 'Super powers activated!', hebrew: 'כוחות העל הופעלו!', title: 'אלופים אמיתיים!' },
+  { english: 'Unstoppable!', hebrew: 'בלתי ניתן לעצירה!', title: 'בול במטרה!' },
+  { english: 'Fantastic move!', hebrew: 'מהלך פנטסטי!', title: 'דיוק מושלם!' },
+  { english: 'You nailed it!', hebrew: 'פגעתם בול!', title: 'כוח מילות היחס!' },
+  { english: 'Awesome work!', hebrew: 'עבודה מדהימה!', title: 'הצלחה מסחררת!' }
+];
+
+const ENCOURAGING_RETRIES = [
+  'כמעט! נסו שוב – כוח העל שלכם ממש קרוב! ⚡',
+  'לא נורא! גיבורי על תמיד מנסים שוב – הסתכלו בתמונה! 👀',
+  'ניסיון אמיץ! בדקו שוב איפה נמצאת הדמות בתמונה! 🎯'
+];
+
+const $ = id => document.getElementById(id);
+
+let selectedHero = HEROES[0];
+let questions = [], results = [], index = 0, score = 0, xp = 0, streak = 0, bestStreak = 0, stepsReached = 0;
+let unlockedBadges = new Set();
+let lastGainSummary = { points: 0, streakBonus: 0, firstTryBonus: 0, newBadges: [] };
+let locked = false, waitingNext = false, fireworkTimer = null, fireworkStopTimer = null;
+
+function shuffle(items) {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function speak(text, onEnd = null) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = /^[A-Za-z]/.test(text) ? 'en-US' : 'he-IL';
+    utterance.rate = 0.84;
+    utterance.pitch = 1.05;
+    if (typeof onEnd === 'function') {
+      utterance.onend = onEnd;
+    }
+    speechSynthesis.speak(utterance);
+  } catch (_err) {}
+}
+
+function speakSequence(texts) {
+  if (!('speechSynthesis' in window) || !texts.length) return;
+  try {
+    speechSynthesis.cancel();
+    let idx = 0;
+    const next = () => {
+      if (idx >= texts.length) return;
+      const current = texts[idx++];
+      const utterance = new SpeechSynthesisUtterance(current);
+      utterance.lang = /^[A-Za-z]/.test(current) ? 'en-US' : 'he-IL';
+      utterance.rate = 0.85;
+      utterance.pitch = 1.05;
+      utterance.onend = next;
+      speechSynthesis.speak(utterance);
+    };
+    next();
+  } catch (_err) {}
+}
+
+function getCurrentRank(currentXp) {
+  let active = RANKS[0];
+  for (const r of RANKS) {
+    if (currentXp >= r.minXp) active = r;
+  }
+  return active;
+}
+
+function evaluateBadges() {
+  const newlyUnlocked = [];
+  const firstTryTotal = results.filter(r => r.correct && r.attempts === 1).length;
+  const checks = [
+    { id: 'first_step', cond: score >= 1 },
+    { id: 'streak_3', cond: bestStreak >= 3 },
+    { id: 'sharp_eye', cond: firstTryTotal >= 5 },
+    { id: 'goal_master', cond: stepsReached >= questions.length }
+  ];
+  for (const item of checks) {
+    if (item.cond && !unlockedBadges.has(item.id)) {
+      unlockedBadges.add(item.id);
+      const badgeObj = BADGES.find(b => b.id === item.id);
+      if (badgeObj) newlyUnlocked.push(badgeObj);
+    }
+  }
+  return newlyUnlocked;
+}
+
+function updateHeroBanners() {
+  const startBanner = $('startHeroPreview');
+  if (startBanner) {
+    startBanner.replaceChildren(createHeroSvg(selectedHero.id, ''));
+  }
+  const endBanner = $('endHeroBanner');
+  if (endBanner) {
+    endBanner.replaceChildren(createHeroSvg(selectedHero.id, ''));
+  }
+  const hudPill = $('heroHudPill');
+  if (hudPill) {
+    hudPill.replaceChildren(createHeroSvg(selectedHero.id, 'xs'), document.createTextNode(' ' + selectedHero.title));
+  }
+}
+
+function renderHeroPicker() {
+  updateHeroBanners();
+  const grid = $('heroGrid');
+  grid.replaceChildren();
+  for (const hero of HEROES) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const isSelected = selectedHero.id === hero.id;
+    btn.className = 'hero-option' + (isSelected ? ' selected' : '');
+    btn.setAttribute('aria-pressed', String(isSelected));
+
+    const name = document.createElement('span');
+    name.className = 'hero-name';
+    name.textContent = hero.title;
+
+    const role = document.createElement('span');
+    role.className = 'hero-role';
+    role.textContent = hero.role;
+
+    btn.append(createHeroSvg(hero.id, 'picker'), name, role);
+    btn.addEventListener('click', () => {
+      selectedHero = hero;
+      renderHeroPicker();
+    });
+    grid.append(btn);
+  }
+}
+
+function updateHudAndTrail() {
+  updateHeroBanners();
+  const rank = getCurrentRank(xp);
+  $('rankPill').textContent = rank.label;
+  $('xpPill').textContent = `⭐ ${xp} XP`;
+  $('streakPill').textContent = `🔥 רצף: ${streak}`;
+  $('streakPill').classList.toggle('hot', streak >= 3);
+
+  const total = questions.length || 15;
+  $('questStatusText').textContent = `התקדמות למטרה: שלב ${stepsReached} מתוך ${total}`;
+
+  const road = $('questRoad');
+  const fill = $('questLineFill');
+  road.replaceChildren(fill);
+  const pct = total > 0 ? (stepsReached / total) * 100 : 0;
+  fill.style.width = pct + '%';
+
+  for (let s = 0; s <= total; s++) {
+    const node = document.createElement('span');
+    const isGoal = s === total;
+    node.className = 'quest-step';
+    if (isGoal) {
+      node.classList.add('goal');
+      if (stepsReached >= total) node.classList.add('reached');
+      node.textContent = '🏆';
+    } else if (s === stepsReached) {
+      node.classList.add('current');
+      node.append(createHeroSvg(selectedHero.id, 'sm'));
+    } else if (s < stepsReached) {
+      node.classList.add('done');
+      node.textContent = '✓';
+    }
+    road.append(node);
+  }
+
+  const mini = $('miniBadges');
+  mini.replaceChildren();
+  for (const badge of BADGES) {
+    const pill = document.createElement('span');
+    const earned = unlockedBadges.has(badge.id);
+    pill.className = 'mini-badge' + (earned ? '' : ' locked');
+    pill.textContent = `${badge.icon} ${badge.name}`;
+    mini.append(pill);
+  }
+}
+
+function showMessage(text, type = 'neutral', gainText = '') {
+  const msgEl = $('msg');
+  msgEl.replaceChildren();
+  msgEl.append(document.createTextNode(text));
+  if (gainText) {
+    const tag = document.createElement('div');
+    tag.className = 'xp-gain';
+    tag.textContent = gainText;
+    msgEl.append(tag);
+  }
+  msgEl.className = 'message ' + type;
+}
+
+function startGame() {
+  stopFireworks();
+  if ('speechSynthesis' in window) {
+    try { speechSynthesis.cancel(); } catch (_err) {}
+  }
+  questions = shuffle(SCENES).slice(0, 15);
+  results = questions.map(scene => ({ scene, chosen: null, correct: false, attempts: 0 }));
+  index = 0;
+  score = 0;
+  xp = 0;
+  streak = 0;
+  bestStreak = 0;
+  stepsReached = 0;
+  unlockedBadges = new Set();
+  lastGainSummary = { points: 0, streakBonus: 0, firstTryBonus: 0, newBadges: [] };
+
+  $('start').classList.add('hide');
+  $('end').classList.add('hide');
+  $('success').classList.add('hide');
+  $('game').classList.remove('hide');
+  updateHudAndTrail();
+  showQuestion();
+}
+
+function showQuestion() {
+  locked = false;
+  waitingNext = false;
+  const scene = questions[index];
+
+  $('count').textContent = `שאלה ${index + 1} מתוך ${questions.length}`;
+  $('bar').style.width = ((index + 1) / questions.length * 100) + '%';
+  $('bar').parentElement.setAttribute('aria-valuenow', index + 1);
+
+  $('sceneIllustration').replaceChildren(createSceneSvg(scene));
+  $('hebrewQuestion').textContent = scene.qHe;
+  $('englishQuestion').textContent = scene.qEn;
+  $('sentenceBefore').textContent = scene.before;
+  const blank = $('blankSlot');
+  blank.textContent = '___';
+  blank.classList.remove('filled');
+  $('sentenceAfter').textContent = scene.after;
+
+  $('choices').replaceChildren();
+  showMessage('');
+  updateHudAndTrail();
+
+  for (const prep of PREPOSITIONS) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'choice-prep';
+
+    const audioChip = document.createElement('span');
+    audioChip.className = 'prep-audio-btn';
+    audioChip.textContent = '🔊';
+    audioChip.title = `האזינו למילה ${prep.key}`;
+    audioChip.setAttribute('aria-label', `השמעת המילה ${prep.key}`);
+    audioChip.addEventListener('click', (e) => {
+      e.stopPropagation();
+      speak(prep.key);
+    });
+
+    const cue = createPrepCueSvg(prep.cue);
+    const enSpan = document.createElement('span');
+    enSpan.className = 'prep-en';
+    enSpan.textContent = prep.key;
+
+    const heSpan = document.createElement('span');
+    heSpan.className = 'prep-he';
+    heSpan.textContent = prep.hebrew;
+
+    button.append(audioChip, cue, enSpan, heSpan);
+    button.setAttribute('aria-label', `${prep.key} - ${prep.hebrew}`);
+    button.addEventListener('click', () => choose(button, prep, scene));
+    $('choices').append(button);
+  }
+
+  speak(scene.qEn);
+}
+
+function launchConfetti() {
+  const host = $('confetti');
+  host.replaceChildren();
+  const colors = ['#ff83ac', '#ffd86f', '#4778f5', '#32b982', '#8c62e8', '#ff6f9d'];
+  for (let i = 0; i < 70; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'piece';
+    piece.style.left = (Math.random() * 100) + '%';
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px');
+    host.append(piece);
+  }
+}
+
+function choose(button, prep, scene) {
+  if (locked || waitingNext || button.disabled) return;
+  const buttons = [...$('choices').querySelectorAll('button')];
+  const result = results[index];
+  result.attempts++;
+  result.chosen = prep.key;
+  result.correct = prep.key === scene.prep;
+
+  if (result.correct) {
+    score++;
+    streak++;
+    if (streak > bestStreak) bestStreak = streak;
+    stepsReached = Math.min(questions.length, stepsReached + 1);
+
+    const baseXp = 50;
+    const firstTryBonus = result.attempts === 1 ? 25 : 0;
+    const streakBonus = streak >= 2 ? (streak - 1) * 10 : 0;
+    const gained = baseXp + firstTryBonus + streakBonus;
+    xp += gained;
+
+    const newBadges = evaluateBadges();
+    lastGainSummary = { points: gained, streakBonus, firstTryBonus, newBadges };
+
+    const blank = $('blankSlot');
+    blank.textContent = prep.key.toLowerCase();
+    blank.classList.add('filled');
+
+    button.classList.add('correct');
+    const streakText = streak >= 2 ? ` • 🔥 רצף ${streak}` : '';
+    showMessage(`מצוין! "${scene.fullEn}"`, 'good', `+${gained} XP${streakText}`);
+    updateHudAndTrail();
+
+    locked = true;
+    waitingNext = true;
+    for (const option of buttons) option.disabled = true;
+
+    const praise = PRAISES[Math.floor(Math.random() * PRAISES.length)];
+    speakSequence([scene.fullEn, praise.english]);
+
+    setTimeout(() => {
+      $('successSceneWrap').replaceChildren(createSceneSvg(scene));
+      $('successHeroCheers').textContent = `⚡ ${selectedHero.title}: ${praise.english}`;
+      $('successTitle').textContent = `${praise.title} ${praise.hebrew}`;
+
+      const engEl = $('successEnglish');
+      engEl.replaceChildren(
+        document.createTextNode(scene.before + ' '),
+        Object.assign(document.createElement('span'), {
+          className: 'hl-prep',
+          textContent: prep.key.toLowerCase()
+        }),
+        document.createTextNode(' ' + scene.after)
+      );
+      $('successHebrew').textContent = scene.fullHe;
+
+      const meta = $('successMeta');
+      meta.replaceChildren();
+      const xpTag = document.createElement('span');
+      xpTag.className = 'success-tag';
+      xpTag.textContent = `⭐ +${lastGainSummary.points} XP`;
+      const stepTag = document.createElement('span');
+      stepTag.className = 'success-tag';
+      stepTag.textContent = `${selectedHero.title} • שלב ${stepsReached}/${questions.length}`;
+      meta.append(xpTag, stepTag);
+
+      if (streak >= 2) {
+        const sTag = document.createElement('span');
+        sTag.className = 'success-tag';
+        sTag.textContent = `🔥 רצף ${streak} ברצף`;
+        meta.append(sTag);
+      }
+      for (const b of lastGainSummary.newBadges) {
+        const bTag = document.createElement('span');
+        bTag.className = 'success-tag';
+        bTag.textContent = `🏅 תג חדש: ${b.icon} ${b.name}`;
+        meta.append(bTag);
+      }
+
+      $('nextBtn').textContent = index >= questions.length - 1 ? 'הגיעו אל היעד הגדול! 🏆' : 'התקדמו לשלב הבא';
+      $('success').classList.remove('hide');
+      $('game').classList.add('hide');
+      launchConfetti();
+    }, 850);
+  } else {
+    streak = 0;
+    button.classList.add('wrong');
+    const retryEncourage = ENCOURAGING_RETRIES[Math.floor(Math.random() * ENCOURAGING_RETRIES.length)];
+    showMessage(`לא "${prep.key}" (${prep.hebrew}) – ${retryEncourage}`, 'bad');
+    updateHudAndTrail();
+    button.disabled = true;
+    speak(prep.key);
+  }
+}
+
+function nextQuestion() {
+  if (!waitingNext) return;
+  if (index >= questions.length - 1) finish();
+  else {
+    index++;
+    waitingNext = false;
+    $('success').classList.add('hide');
+    $('game').classList.remove('hide');
+    showQuestion();
+  }
+}
+
+function renderBadgesSummary() {
+  const grid = $('endBadgesGrid');
+  grid.replaceChildren();
+  for (const badge of BADGES) {
+    const unlocked = unlockedBadges.has(badge.id);
+    const card = document.createElement('div');
+    card.className = 'badge-card ' + (unlocked ? 'unlocked' : 'locked');
+
+    const icon = document.createElement('div');
+    icon.className = 'badge-icon';
+    icon.textContent = badge.icon;
+
+    const name = document.createElement('div');
+    name.className = 'badge-name';
+    name.textContent = badge.name;
+
+    const desc = document.createElement('div');
+    desc.className = 'badge-desc';
+    desc.textContent = unlocked ? badge.desc : 'טרם הושג במסע זה';
+
+    card.append(icon, name, desc);
+    grid.append(card);
+  }
+}
+
+function renderMasteryReport() {
+  const grid = $('masteryGrid');
+  grid.replaceChildren();
+  const stats = [];
+
+  for (const prep of PREPOSITIONS) {
+    const items = results.filter(r => r.scene.prep === prep.key);
+    const total = items.length;
+    const firstTry = items.filter(r => r.correct && r.attempts === 1).length;
+    const pct = total > 0 ? Math.round((firstTry / total) * 100) : 100;
+    stats.push({ prep, total, firstTry, pct });
+
+    const card = document.createElement('div');
+    const isStar = pct >= 75;
+    card.className = 'mastery-card ' + (isStar ? 'star' : 'practice');
+
+    const head = document.createElement('div');
+    head.className = 'mastery-head';
+    head.append(
+      createPrepCueSvg(prep.cue),
+      Object.assign(document.createElement('span'), { className: 'mastery-en', textContent: prep.key })
+    );
+
+    const he = document.createElement('div');
+    he.className = 'mastery-he';
+    he.textContent = `פירוש: ${prep.hebrew}`;
+
+    const bar = document.createElement('div');
+    bar.className = 'mastery-bar';
+    const fill = document.createElement('div');
+    fill.className = 'mastery-fill';
+    fill.style.width = `${Math.max(12, pct)}%`;
+    bar.append(fill);
+
+    const statLine = document.createElement('div');
+    statLine.className = 'mastery-stat';
+    statLine.textContent = `${firstTry} מתוך ${total} בניסיון ראשון (${pct}%)`;
+
+    const note = document.createElement('span');
+    note.className = 'mastery-note';
+    note.textContent = isStar ? '⭐ שליטה מצוינת!' : '💪 כדאי לתרגל עוד קצת';
+
+    card.append(head, he, bar, statLine, note);
+    grid.append(card);
+  }
+
+  const mastered = stats.filter(s => s.pct >= 75).map(s => `${s.prep.key} (${s.prep.hebrew})`);
+  const toPractice = stats.filter(s => s.pct < 75).map(s => `${s.prep.key} (${s.prep.hebrew})`);
+  const coachBox = $('reportCoachBox');
+
+  if (toPractice.length === 0) {
+    coachBox.textContent = `🏆 וואו, ${selectedHero.title}! שלטתם בצורה מושלמת בכל מילות היחס: ${mastered.join(', ')}!`;
+  } else if (mastered.length > 0) {
+    coachBox.textContent = `🌟 כל הכבוד! שלטתם נהדר ב-${mastered.join(' ו-')}. מומלץ לחזק עוד קצת את ${toPractice.join(' ו-')}.`;
+  } else {
+    coachBox.textContent = `🚀 התחלה נהדרת עם ${selectedHero.title}! לחצו על הרמקולים בטבלה למטה כדי להאזין שוב למשפטים ולחזק את השליטה.`;
+  }
+}
+
+function renderResults() {
+  const body = $('resultsBody');
+  body.replaceChildren();
+  let firstTry = 0;
+
+  for (const [i, result] of results.entries()) {
+    const row = document.createElement('tr');
+    const number = document.createElement('td');
+    number.textContent = String(i + 1);
+
+    const sentenceCell = document.createElement('td');
+    sentenceCell.className = 'word-cell';
+    sentenceCell.textContent = result.scene.fullEn;
+
+    const prepCell = document.createElement('td');
+    const prepPill = document.createElement('span');
+    prepPill.className = 'prep-pill-cell';
+    prepPill.textContent = result.scene.prep;
+    prepCell.append(prepPill);
+
+    const meaning = document.createElement('td');
+    meaning.className = 'meaning-cell';
+    meaning.textContent = result.scene.fullHe;
+
+    const status = document.createElement('td');
+    status.className = 'result-status';
+    const attempts = document.createElement('td');
+    attempts.textContent = String(result.attempts);
+
+    if (result.correct && result.attempts === 1) {
+      firstTry++;
+      status.classList.add('perfect');
+      status.textContent = '✅ נכון בניסיון ראשון';
+    } else if (result.correct) {
+      status.classList.add('retry');
+      status.textContent = '🌟 הצלחה';
+    } else {
+      status.classList.add('missed');
+      status.textContent = '❌ לא הושלם';
+    }
+
+    const listenCell = document.createElement('td');
+    const listenButton = document.createElement('button');
+    listenButton.type = 'button';
+    listenButton.className = 'listen-word';
+    listenButton.textContent = '🔊';
+    listenButton.setAttribute('aria-label', `השמעת המשפט ${result.scene.fullEn}`);
+    listenButton.addEventListener('click', () => speak(result.scene.fullEn));
+    listenCell.append(listenButton);
+
+    row.append(number, sentenceCell, prepCell, meaning, status, attempts, listenCell);
+    body.append(row);
+  }
+
+  const rank = getCurrentRank(xp);
+  const accuracyPct = results.length ? Math.round((firstTry / results.length) * 100) : 0;
+  $('firstTryCount').textContent = `${firstTry}/${results.length} (${accuracyPct}%)`;
+  $('finalXp').textContent = String(xp);
+  $('bestStreakStat').textContent = String(bestStreak);
+  $('finalScore').textContent = `${score}/${results.length}`;
+  $('endTitle').textContent = `דוח גיבורי העל – ${selectedHero.title}!`;
+  $('endText').textContent = `דרגה שהושגה: ${rank.label} • סיימתם את מסע מילות היחס עם ${xp} נקודות XP!`;
+  renderMasteryReport();
+  renderBadgesSummary();
+}
+
+function makeFirework() {
+  const host = $('fireworks');
+  const burst = document.createElement('span');
+  burst.className = 'firework';
+  burst.style.setProperty('--x', (8 + Math.random() * 84) + 'vw');
+  burst.style.setProperty('--y', (10 + Math.random() * 55) + 'vh');
+  const color = ['#ff4f9a', '#ffd447', '#54d9ff', '#71e6a8', '#a77aff', '#ff8a45'][Math.floor(Math.random() * 6)];
+  burst.style.color = color;
+  const sparks = [];
+  for (let i = 0; i < 16; i++) {
+    const angle = (Math.PI * 2 * i) / 16;
+    const distance = 45 + Math.random() * 70;
+    const x = Math.cos(angle) * distance;
+    const y = Math.sin(angle) * distance;
+    sparks.push(`${x}px ${y}px 0 2px ${color}`);
+  }
+  burst.style.setProperty('--sparks', sparks.join(','));
+  host.append(burst);
+  burst.addEventListener('animationend', () => burst.remove(), { once: true });
+}
+
+function stopFireworks() {
+  if (fireworkTimer) clearInterval(fireworkTimer);
+  if (fireworkStopTimer) clearTimeout(fireworkStopTimer);
+  fireworkTimer = null;
+  fireworkStopTimer = null;
+  $('fireworks').replaceChildren();
+}
+
+function startFireworks() {
+  stopFireworks();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < 4; i++) setTimeout(makeFirework, i * 180);
+  fireworkTimer = setInterval(makeFirework, 420);
+  fireworkStopTimer = setTimeout(stopFireworks, 9000);
+}
+
+function finish() {
+  waitingNext = false;
+  evaluateBadges();
+  if ('speechSynthesis' in window) {
+    try { speechSynthesis.cancel(); } catch (_err) {}
+  }
+  $('success').classList.add('hide');
+  $('game').classList.add('hide');
+  $('end').classList.remove('hide');
+  $('bar').style.width = '100%';
+  renderResults();
+  startFireworks();
+  speakSequence(['Congratulations! You are a Prepositions Hero!', 'כל הכבוד! הגעתם ליעד הגדול!']);
+}
+
+function openHeroSelection() {
+  stopFireworks();
+  if ('speechSynthesis' in window) {
+    try { speechSynthesis.cancel(); } catch (_err) {}
+  }
+  $('end').classList.add('hide');
+  $('game').classList.add('hide');
+  $('success').classList.add('hide');
+  $('start').classList.remove('hide');
+  renderHeroPicker();
+}
+
+$('startBtn').addEventListener('click', startGame);
+$('again').addEventListener('click', startGame);
+$('changeHeroBtn').addEventListener('click', openHeroSelection);
+$('nextBtn').addEventListener('click', nextQuestion);
+$('listen').addEventListener('click', () => {
+  if (questions[index]) speak(questions[index].qEn);
+});
+$('replayPromptBtn').addEventListener('click', () => {
+  const scene = questions[index];
+  if (!scene) return;
+  if (waitingNext) speak(scene.fullEn);
+  else speakSequence([scene.qEn, `${scene.before} ... ${scene.after}`]);
+});
+
+renderHeroPicker();
+</script>
+</body>
+</html>
