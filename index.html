@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>משחקי למידה באנגלית - הדרך המהנה ללמוד!</title>
-    
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BPNZZJWSF8"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -12,12 +11,10 @@
         gtag('js', new Date());
         gtag('config', 'G-BPNZZJWSF8');
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap');
-        
         :root {
             --primary-gradient-start: #2A0944;
             --primary-gradient-end: #A12568;
@@ -27,14 +24,12 @@
             --card-bg: rgba(255, 255, 255, 0.92);
             --button-shadow: rgba(42, 9, 68, 0.25);
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Rubik', Arial, sans-serif;
-            background: linear-gradient(135deg, var(--primary-gradient-start) 0%, var(--primary-gradient-end) 100%);
+            background: linear-gradient(135deg, var(--primary-gradient-start), var(--primary-gradient-end));
             background-attachment: fixed;
             min-height: 100vh;
-            margin: 0;
             direction: rtl;
             color: var(--text-color);
             line-height: 1.6;
@@ -43,9 +38,10 @@
         }
         .background-overlay { position: fixed; inset: 0; background: var(--background-overlay); pointer-events: none; z-index: 1; }
         .container {
-            background-color: var(--card-bg);
+            background: var(--card-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
             border-radius: 30px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
             padding: 50px;
@@ -54,12 +50,9 @@
             max-width: 680px;
             margin: 40px auto;
             position: relative;
-            transition: all 0.4s ease;
-            border: 1px solid rgba(255, 255, 255, 0.4);
             z-index: 2;
         }
         h1 {
-            color: var(--primary-gradient-start);
             margin-bottom: 15px;
             font-size: 2.8rem;
             font-weight: 700;
@@ -69,16 +62,28 @@
             -webkit-text-fill-color: transparent;
         }
         .tagline { font-size: 1.25rem; font-weight: 600; color: #A12568; margin-bottom: 10px; }
-        .subtitle { font-size: 1.1rem; color: #4A5568; max-width: 540px; margin: 0 auto 30px; line-height: 1.7; font-weight: 400; }
+        .subtitle { font-size: 1.1rem; color: #4A5568; max-width: 540px; margin: 0 auto 30px; line-height: 1.7; }
         h2 { font-size: 1.6rem; margin: 5px 0 15px; color: var(--primary-gradient-start); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; }
         .button {
-            display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 16px 20px;
-            margin-bottom: 14px; border: none; border-radius: 16px; font-size: 18px; font-weight: 500; cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); position: relative; overflow: hidden;
-            box-shadow: 0 4px 12px var(--button-shadow); color: white; letter-spacing: 0.3px; text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+            box-shadow: 0 4px 12px var(--button-shadow);
+            color: white;
+            letter-spacing: 0.3px;
+            text-decoration: none;
         }
         .button:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25); filter: brightness(1.08); }
-        .button:active { transform: translateY(-1px) scale(0.99); }
+        .button:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
         .button i { font-size: 1.1rem; transition: transform 0.3s ease; }
         .button:hover i { transform: scale(1.2) rotate(-5deg); }
         .blue { background: linear-gradient(135deg, #2B6CB0, #4299E1); }
@@ -98,7 +103,7 @@
         .stat-number { font-size: 1.8rem; font-weight: 800; color: var(--primary-gradient-start); display: block; }
         .stat-label { font-size: 0.88rem; color: #4A5568; font-weight: 500; }
         .info-text { background: linear-gradient(135deg, #FFFDF5, #F7F5EC); padding: 20px; border-radius: 18px; margin-top: 25px; color: #4A235A; font-size: 15px; font-weight: 500; border: 1px solid #E8D5B5; }
-        footer { margin-top: 30px; color: #ffffff; font-size: 0.95rem; opacity: 0.9; }
+        footer { margin-top: 30px; color: #fff; font-size: 0.95rem; opacity: 0.9; }
         @media (max-width: 600px) {
             .container { padding: 25px 18px; margin: 20px auto; width: 94%; }
             h1 { font-size: 2.1rem; }
@@ -109,10 +114,8 @@
     </style>
 </head>
 <body>
-
-    <div class="background-overlay"></div>
-
-    <div class="container">
+    <div class="background-overlay" aria-hidden="true"></div>
+    <main class="container">
         <h1>🎓 משחקי למידה</h1>
         <div class="tagline">✨ הדרך הכי כיפית ללמוד אנגלית! ✨</div>
         <p class="subtitle">גלו עולם חדש של למידה עם משחקים אינטראקטיביים, מרתקים ומותאמים במיוחד עבורכם</p>
@@ -123,65 +126,49 @@
             <div><span class="stat-number">100%</span><span class="stat-label">כיף וחוויה</span></div>
         </div>
 
-        <!-- כיתה א -->
-        <div class="grade-section">
-            <h2><i class="fas fa-seedling"></i> כיתה א'</h2>
+        <section class="grade-section" aria-labelledby="grade-a-title">
+            <h2 id="grade-a-title"><i class="fas fa-seedling" aria-hidden="true"></i> כיתה א'</h2>
             <p class="grade-description">צעדים ראשונים באנגלית: הקשיבו למילה ובחרו את התמונה המתאימה!</p>
-            <button class="button emerald" onclick="openLinkWithConfetti('ClassA/english-game.html')">
-                <i class="fas fa-headphones"></i> גיבורי המילים – התאמת מילים משמיעה
-            </button>
-            <button class="button blue" onclick="openLinkWithConfetti('ClassA/prepositions_hero.html')">
-                <i class="fas fa-location-dot"></i> Prepositions Hero – גיבורי מילות היחס
-            </button>
-        </div>
+            <a class="button emerald" href="ClassA/english-game.html" target="_blank" rel="noopener"><i class="fas fa-headphones" aria-hidden="true"></i> גיבורי המילים – התאמת מילים משמיעה</a>
+            <a class="button blue" href="ClassA/prepositions_hero.html" target="_blank" rel="noopener"><i class="fas fa-location-dot" aria-hidden="true"></i> Prepositions Hero – גיבורי מילות היחס</a>
+        </section>
 
-        <!-- כיתה ב -->
-        <div class="grade-section">
-            <h2><i class="fas fa-star"></i> כיתה ב'</h2>
+        <section class="grade-section" aria-labelledby="grade-b-title">
+            <h2 id="grade-b-title"><i class="fas fa-star" aria-hidden="true"></i> כיתה ב'</h2>
             <p class="grade-description">התחילו את המסע שלכם בעולם האנגלית עם משחקים פשוטים ומהנים!</p>
-            <button class="button blue" onclick="openLinkWithConfetti('ClassB/tutorialB.html')"><i class="fas fa-icons"></i> לימוד מילים בסיסיות</button>
-            <button class="button teal" onclick="openLinkWithConfetti('ClassB/bigAndSmall-B.html')"><i class="fas fa-font"></i> אותיות גדולות וקטנות</button>
-        </div>
+            <a class="button blue" href="ClassB/tutorialB.html" target="_blank" rel="noopener"><i class="fas fa-icons" aria-hidden="true"></i> לימוד מילים בסיסיות</a>
+            <a class="button teal" href="ClassB/bigAndSmall-B.html" target="_blank" rel="noopener"><i class="fas fa-font" aria-hidden="true"></i> אותיות גדולות וקטנות</a>
+        </section>
 
-        <!-- כיתה ג -->
-        <div class="grade-section">
-            <h2><i class="fas fa-bullseye"></i> כיתה ג'</h2>
+        <section class="grade-section" aria-labelledby="grade-c-title">
+            <h2 id="grade-c-title"><i class="fas fa-bullseye" aria-hidden="true"></i> כיתה ג'</h2>
             <p class="grade-description">המשיכו להתקדם עם תרגולים מגוונים ומאתגרים יותר!</p>
-            <button class="button radiant" onclick="openLinkWithConfetti('ClassC/navigator.html')"><i class="fas fa-map-marked-alt"></i> ניווט לכל משחקי כיתה ג'</button>
-            <button class="button purple" onclick="openLinkWithConfetti('ClassC/learnFromVoice.html')"><i class="fas fa-volume-up"></i> לימוד ABC מהקשבה</button>
-            <button class="button indigo" onclick="openLinkWithConfetti('ClassC/TestPrep1.html')"><i class="fas fa-pen-nib"></i> הכנה למבחן</button>
-        </div>
+            <a class="button radiant" href="ClassC/navigator.html" target="_blank" rel="noopener"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> ניווט לכל משחקי כיתה ג'</a>
+            <a class="button purple" href="ClassC/learnFromVoice.html" target="_blank" rel="noopener"><i class="fas fa-volume-up" aria-hidden="true"></i> לימוד ABC מהקשבה</a>
+            <a class="button indigo" href="ClassC/TestPrep1.html" target="_blank" rel="noopener"><i class="fas fa-pen-nib" aria-hidden="true"></i> הכנה למבחן</a>
+        </section>
 
-        <!-- כיתה ד -->
-        <div class="grade-section">
-            <h2><i class="fas fa-book-open"></i> כיתה ד'</h2>
+        <section class="grade-section" aria-labelledby="grade-d-title">
+            <h2 id="grade-d-title"><i class="fas fa-book-open" aria-hidden="true"></i> כיתה ד'</h2>
             <p class="grade-description">העמיקו את הידע שלכם עם משחקים מתקדמים ומרתקים!</p>
-            <button class="button gold" onclick="openLinkWithConfetti('ClassD/100_unit_1.html')"><i class="fas fa-trophy"></i> 🏆 המסע ל־100 – Unit 1</button>
-            <button class="button coral" onclick="openLinkWithConfetti('ClassD/connect_words_4.html')"><i class="fas fa-link"></i> התאמת מילים</button>
-            <button class="button emerald" onclick="openLinkWithConfetti('ClassD/sentence-completion-4.html')"><i class="fas fa-edit"></i> השלמת משפטים</button>
-            <button class="button pink" onclick="openLinkWithConfetti('ClassD/StoryTelling.html')"><i class="fas fa-book-reader"></i> הרפתקת קריאה</button>
-        </div>
+            <a class="button gold" href="ClassD/100_unit_1.html" target="_blank" rel="noopener"><i class="fas fa-trophy" aria-hidden="true"></i> 🏆 המסע ל־100 – Unit 1</a>
+            <a class="button coral" href="ClassD/connect_words_4.html" target="_blank" rel="noopener"><i class="fas fa-link" aria-hidden="true"></i> התאמת מילים</a>
+            <a class="button emerald" href="ClassD/sentence-completion-4.html" target="_blank" rel="noopener"><i class="fas fa-edit" aria-hidden="true"></i> השלמת משפטים</a>
+            <a class="button pink" href="ClassD/StoryTelling.html" target="_blank" rel="noopener"><i class="fas fa-book-reader" aria-hidden="true"></i> הרפתקת קריאה</a>
+        </section>
 
-        <!-- כיתה ה -->
-        <div class="grade-section">
-            <h2><i class="fas fa-rocket"></i> כיתה ה'</h2>
+        <section class="grade-section" aria-labelledby="grade-e-title">
+            <h2 id="grade-e-title"><i class="fas fa-rocket" aria-hidden="true"></i> כיתה ה'</h2>
             <p class="grade-description">הגיעו לרמה המתקדמת! שלטו באנגלית ברמה גבוהה!</p>
-            <button class="button deep-purple" onclick="openLinkWithConfetti('ClassE/learnNewWords.html')"><i class="fas fa-brain"></i> מילים מתקדמות</button>
-            <button class="button teal" onclick="openLinkWithConfetti('ClassE/pronounce.html')"><i class="fas fa-user-friends"></i> כינויי גוף (Pronouns)</button>
-        </div>
+            <a class="button deep-purple" href="ClassE/learnNewWords.html" target="_blank" rel="noopener"><i class="fas fa-brain" aria-hidden="true"></i> מילים מתקדמות</a>
+            <a class="button teal" href="ClassE/pronounce.html" target="_blank" rel="noopener"><i class="fas fa-user-friends" aria-hidden="true"></i> כינויי גוף (Pronouns)</a>
+        </section>
 
         <div class="info-text">💡 טיפ מהמורה: תרגול יומיומי קצר של 5 דקות באנגלית יביא אותך להישגים אדירים!</div>
         <footer>
             <p>💖 נוצר באהבה למען הלמידה והכיף! 💖</p>
             <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 5px;">© 2026 משחקי למידה | כל הזכויות שמורות</p>
         </footer>
-    </div>
-
-    <script>
-        function openLinkWithConfetti(url) {
-            confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 }, colors: ['#FEC260', '#A12568', '#2A0944', '#8E44AD'] });
-            setTimeout(() => { window.open(url, '_blank'); }, 450);
-        }
-    </script>
+    </main>
 </body>
 </html>
