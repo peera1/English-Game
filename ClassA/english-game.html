@@ -158,9 +158,21 @@ button:focus-visible{outline:4px solid #ffc94d;outline-offset:3px}
   .hero-svg{width:52px;height:52px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Google-style UI */
+body{background:#fff;color:#202124;font-family:Arial,"Noto Sans Hebrew",sans-serif;padding:0;display:block}
+.google-top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #e3e8f0;padding:14px 20px;display:flex;align-items:center;gap:18px}
+.google-top a{color:#5f6368;text-decoration:none;font-weight:700}.google-top .brand{color:#1a73e8;font-size:20px;font-weight:900}.google-top nav{margin-right:auto;display:flex;gap:16px}
+.app{width:min(100%,920px);margin:28px auto;padding:0 16px}
+.card,.success-card{background:#fff;border:1px solid #e1e6ef;border-radius:28px;box-shadow:0 8px 28px rgba(60,64,67,.12)}
+.title{color:#202124}.title:after{content:'';display:block;width:72px;height:5px;border-radius:99px;background:#1a73e8;margin:14px auto 0}
+.btn{background:#1a73e8;border-radius:999px;box-shadow:0 4px 14px rgba(26,115,232,.28)}.btn.secondary{background:#fff;color:#1a73e8;border:1px solid #dadce0;box-shadow:none}
+.choice{background:#fff;border:1px solid #e1e6ef;border-radius:24px;box-shadow:0 4px 16px rgba(60,64,67,.09)}
+.choice:hover{border-color:#1a73e8}.hero-picker{background:#f8fafd;border:1px solid #e1e6ef}
+.hud-strip,.quest-trail{border:1px solid #e1e6ef;box-shadow:0 4px 16px rgba(60,64,67,.08)}
 </style>
 </head>
-<body>
+<body><header class="google-top"><a class="brand" href="../">לומדים בכיף</a><nav><a href="https://peera1.github.io/Hebrew-Learning/">עברית</a><a href="https://peera1.github.io/Math-Game/">חשבון</a><a href="../">אנגלית</a></nav></header>
 <main class="app">
   <section id="start" class="card" aria-labelledby="startTitle">
     <div class="hero-banner" id="startHeroPreview" aria-hidden="true"></div>
@@ -258,7 +270,7 @@ button:focus-visible{outline:4px solid #ffc94d;outline-offset:3px}
 <script>
 'use strict';
 
-// Full vocabulary bank (78 words: original 43 words + 35 newly added words, including both Orange meanings)
+// Full vocabulary bank (98 words, including both Orange meanings)
 const WORDS=[
  {word:'Dog',hebrew:'כלב',emoji:'🐶'}, {word:'Cat',hebrew:'חתול',emoji:'🐱'}, {word:'Cow',hebrew:'פרה',emoji:'🐮'},
  {word:'Pig',hebrew:'חזיר',emoji:'🐷'}, {word:'Duck',hebrew:'ברווז',emoji:'🦆'}, {word:'Bird',hebrew:'ציפור',emoji:'🐦'},
@@ -295,7 +307,17 @@ const WORDS=[
  {word:'Cup',hebrew:'כוס',emoji:'🥤'}, {word:'Door',hebrew:'דלת',emoji:'🚪'},
  // Numbers
  {word:'Six',hebrew:'שש',emoji:'6️⃣'}, {word:'Seven',hebrew:'שבע',emoji:'7️⃣'}, {word:'Eight',hebrew:'שמונה',emoji:'8️⃣'},
- {word:'Nine',hebrew:'תשע',emoji:'9️⃣'}, {word:'Ten',hebrew:'עשר',emoji:'🔟'}
+ {word:'Nine',hebrew:'תשע',emoji:'9️⃣'}, {word:'Ten',hebrew:'עשר',emoji:'🔟'},
+ {word:'Tiger',hebrew:'נמר',emoji:'🐯'}, {word:'Giraffe',hebrew:'ג׳ירפה',emoji:'🦒'},
+ {word:'Turtle',hebrew:'צב',emoji:'🐢'}, {word:'Butterfly',hebrew:'פרפר',emoji:'🦋'},
+ {word:'Strawberry',hebrew:'תות',emoji:'🍓'}, {word:'Grapes',hebrew:'ענבים',emoji:'🍇'},
+ {word:'Pizza',hebrew:'פיצה',emoji:'🍕'}, {word:'Juice',hebrew:'מיץ',emoji:'🧃'},
+ {word:'School',hebrew:'בית ספר',emoji:'🏫'}, {word:'Teacher',hebrew:'מורה',emoji:'🧑‍🏫'},
+ {word:'Bag',hebrew:'תיק',emoji:'🎒'}, {word:'Key',hebrew:'מפתח',emoji:'🔑'},
+ {word:'Bike',hebrew:'אופניים',emoji:'🚲'}, {word:'Boat',hebrew:'סירה',emoji:'⛵'},
+ {word:'Snow',hebrew:'שלג',emoji:'❄️'}, {word:'Fire',hebrew:'אש',emoji:'🔥'},
+ {word:'Heart',hebrew:'לב',emoji:'❤️'}, {word:'Smile',hebrew:'חיוך',emoji:'😊'},
+ {word:'Bus',hebrew:'אוטובוס',emoji:'🚌'}, {word:'Kite',hebrew:'עפיפון',emoji:'🪁'}
 ];
 
 // Inline SVG hero emblem generator so every character renders crisply with zero external asset risk
