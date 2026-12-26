@@ -170,6 +170,13 @@ body{background:#fff;color:#202124;font-family:Arial,"Noto Sans Hebrew",sans-ser
 .choice{background:#fff;border:1px solid #e1e6ef;border-radius:24px;box-shadow:0 4px 16px rgba(60,64,67,.09)}
 .choice:hover{border-color:#1a73e8}.hero-picker{background:#f8fafd;border:1px solid #e1e6ef}
 .hud-strip,.quest-trail{border:1px solid #e1e6ef;box-shadow:0 4px 16px rgba(60,64,67,.08)}
+
+.mission-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px auto;max-width:760px}
+.mission{background:#f8fafd;border:1px solid #e1e6ef;border-radius:18px;padding:14px 10px;font-weight:800;color:#3c4043}
+.mission b{display:block;font-size:28px;margin-bottom:4px}
+.hero-option{min-height:128px;border-radius:22px}.hero-option.selected{border-color:#1a73e8;background:#e8f0fe;box-shadow:0 6px 18px rgba(26,115,232,.18)}
+.combo-pill{background:#fef7e0;border:1px solid #f9ab00;color:#b06000}
+@media(max-width:600px){.mission-strip{grid-template-columns:1fr 1fr 1fr;gap:7px}.mission{font-size:13px;padding:10px 5px}.mission b{font-size:22px}}
 </style>
 </head>
 <body><header class="google-top"><a class="brand" href="../">לומדים בכיף</a><nav><a href="https://peera1.github.io/Hebrew-Learning/">עברית</a><a href="https://peera1.github.io/Math-Game/">חשבון</a><a href="../">אנגלית</a></nav></header>
@@ -178,7 +185,7 @@ body{background:#fff;color:#202124;font-family:Arial,"Noto Sans Hebrew",sans-ser
     <div class="hero-banner" id="startHeroPreview" aria-hidden="true"></div>
     <h1 class="title" id="startTitle">Word Hero</h1>
     <p class="intro">ברוכים הבאים למסע גיבורי המילים!<br>בחרו את הדמות שלכם, ענו נכון על 15 שאלות והגיעו אל <strong>היעד הגדול 🏆</strong>!</p>
-    <div class="hero-picker" role="group" aria-label="בחירת גיבור או כוכב ילדים">
+    <div class="mission-strip"><div class="mission"><b>🎯</b>15 שאלות</div><div class="mission"><b>⭐</b>אוספים XP</div><div class="mission"><b>🏆</b>זוכים בתגים</div></div><div class="hero-picker" role="group" aria-label="בחירת גיבור או כוכב ילדים">
       <p class="hero-picker-label">🦸‍♂️🦸‍♀️ בחרו גיבור, גיבורה או כוכב ילדים למסע:</p>
       <div class="hero-grid" id="heroGrid"></div>
     </div>
@@ -197,7 +204,7 @@ body{background:#fff;color:#202124;font-family:Arial,"Noto Sans Hebrew",sans-ser
       <div class="hud-group">
         <span class="hud-pill rank" id="rankPill">🌱 מגייס מתחיל</span>
         <span class="hud-pill xp" id="xpPill">⭐ 0 XP</span>
-        <span class="hud-pill streak" id="streakPill">🔥 רצף: 0</span>
+        <span class="hud-pill streak" id="streakPill">🔥 רצף: 0</span><span class="hud-pill combo-pill" id="comboPill">⚡ קומבו ×1</span>
       </div>
       <div class="hud-group">
         <span class="hud-pill" id="heroHudPill">גיבור המילים</span>
@@ -340,7 +347,12 @@ function createHeroSvg(kind, sizeClass=''){
     princess:{bg:'#fff0f7',stroke:'#db2777',accent:'#fbbf24',badge:'♛'},
     robot:{bg:'#e6f7f2',stroke:'#0d9488',accent:'#f97316',badge:'⚙'},
     dragon:{bg:'#e3f9ec',stroke:'#16a34a',accent:'#fb923c',badge:'🔥'},
-    racer:{bg:'#fff1e6',stroke:'#ea580c',accent:'#2563eb',badge:'🏁'}
+    racer:{bg:'#fff1e6',stroke:'#ea580c',accent:'#2563eb',badge:'🏁'},
+    bat:{bg:'#e8eaf6',stroke:'#263238',accent:'#ffd54f',badge:'🦇'},
+    lightning:{bg:'#fff8e1',stroke:'#f9a825',accent:'#d32f2f',badge:'⚡'},
+    shield:{bg:'#e3f2fd',stroke:'#1565c0',accent:'#c62828',badge:'🛡️'},
+    cat:{bg:'#fce4ec',stroke:'#ad1457',accent:'#263238',badge:'🐱'},
+    unicorn:{bg:'#f3e5f5',stroke:'#8e24aa',accent:'#ec407a',badge:'🦄'}
   };
   const p=palettes[kind]||palettes.boy;
 
@@ -408,7 +420,12 @@ const HEROES=[
   {id:'princess',title:'נסיכת הכתר',role:'מלכותית ואמיצה'},
   {id:'robot',title:'רובוט טורבו',role:'חכם ומתקדם'},
   {id:'dragon',title:'דרקון ידידותי',role:'שואג הצלחות'},
-  {id:'racer',title:'אלוף המרוץ',role:'טס אל היעד'}
+  {id:'racer',title:'אלוף המרוץ',role:'טס אל היעד'},
+  {id:'bat',title:'גיבור העטלף',role:'שומר הלילה'},
+  {id:'lightning',title:'גיבור הברק',role:'הכי מהיר שיש'},
+  {id:'shield',title:'גיבור המגן',role:'מגן על הצוות'},
+  {id:'cat',title:'גיבורת החתולה',role:'זריזה ושקטה'},
+  {id:'unicorn',title:'חד־קרן קסומה',role:'קסם ונצנצים'}
 ];
 
 const RANKS=[
@@ -551,7 +568,7 @@ function updateHudAndTrail(){
   $('rankPill').textContent=rank.label;
   $('xpPill').textContent=`⭐ ${xp} XP`;
   $('streakPill').textContent=`🔥 רצף: ${streak}`;
-  $('streakPill').classList.toggle('hot',streak>=3);
+  $('streakPill').classList.toggle('hot',streak>=3);const cp=$('comboPill');if(cp)cp.textContent='⚡ קומבו ×'+(streak>=5?3:streak>=3?2:1);
 
   const total=questions.length||15;
   $('questStatusText').textContent=`התקדמות למטרה: שלב ${stepsReached} מתוך ${total}`;
@@ -701,7 +718,7 @@ function choose(button,item,answer){
 
     button.classList.add('correct');
     const streakText=streak>=2?` • 🔥 רצף ${streak}`:'';
-    showMessage('נכון! התקדמתם שלב בדרך ליעד!','good',`+${gained} XP${streakText}`);
+    const milestone=(index+1)%5===0?' 🎁 פתחתם תיבת אוצר!':'';showMessage('נכון! התקדמתם שלב בדרך ליעד!'+milestone,'good',`+${gained} XP${streakText}`);
     updateHudAndTrail();
 
     locked=true;
